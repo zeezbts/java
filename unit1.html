@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Programming: Unit I (OOP, JVM, Basics, Constructors, Static & Strings) In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Java Programming &mdash; Unit I (Introduction to Java)</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Java Program & Console Output')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Console Output &amp; Interactive Result</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: OOP CONCEPTS, HISTORY OF JAVA, JAVA BUZZWORDS & JVM ARCHITECTURE */
+add('Unit I','1. OOP Concepts, History of Java, Java Buzzwords & JVM Architecture',
+'<h2>1. Review of Object-Oriented Programming (OOP) Concepts</h2>' +
+'<p><b>Object-Oriented Programming (OOP)</b> organizes software around <b>Objects</b> (which bundle state/fields and behavior/methods together) rather than detached functions and global data. Java is built upon four foundational OOP pillars:</p>' +
+'<div class="tw"><table>' +
+'<tr><th>OOP Pillar</th><th>Technical Meaning &amp; Java Implementation</th></tr>' +
+'<tr><td><b>1. Encapsulation</b></td><td>Wrapping data (<code>private</code> instance variables) and methods (<code>public</code> getters/setters) into a single unit (<code>class</code>), hiding internal state from unauthorized external modification.</td></tr>' +
+'<tr><td><b>2. Abstraction</b></td><td>Exposing only essential features while hiding complex internal implementation details—achieved via <code>abstract</code> classes and <code>interface</code>s.</td></tr>' +
+'<tr><td><b>3. Inheritance</b></td><td>Mechanism where a child class (subclass) acquires properties and behaviors of a parent class (superclass) using the <code>extends</code> keyword, enabling code reuse (IS-A relationship).</td></tr>' +
+'<tr><td><b>4. Polymorphism</b></td><td>"Many forms"—allowing one interface or method name to behave differently based on context: <b>Compile-Time Polymorphism</b> (Method Overloading) and <b>Runtime Polymorphism</b> (Method Overriding).</td></tr>' +
+'</table></div>' +
+
+'<h2>2. History of Java &amp; The 12 Java Buzzwords</h2>' +
+'<ul>' +
+'<li><b>History of Java:</b> Conceived in <b>1991</b> at <b>Sun Microsystems</b> by <b>James Gosling</b>, Patrick Naughton, and Mike Sheridan (the <i>Green Team</i>) for interactive consumer electronics. Originally named <b>Oak</b> (after an oak tree outside Gosling\'s window), renamed <b>Java</b> in <b>1995</b> (inspired by Java coffee), and later acquired by <b>Oracle Corporation</b> in 2010.</li>' +
+'<li><b>The 12 Java Buzzwords:</b> (1) <b>Simple</b> (no pointers, no multiple inheritance ambiguity, automatic garbage collection), (2) <b>Object-Oriented</b>, (3) <b>Platform-Independent / Portable</b> ("Write Once, Run Anywhere" — WORA via Bytecode), (4) <b>Robust</b> (strong compile-time type checking &amp; exception handling), (5) <b>Secure</b> (JVM Bytecode Verifier &amp; Sandbox), (6) <b>Architecture-Neutral</b>, (7) <b>Interpreted &amp; High Performance</b> (JIT compiler), (8) <b>Multithreaded</b>, (9) <b>Distributed</b> (RMI, HTTP/TCP sockets), and (10) <b>Dynamic</b>.</li>' +
+'</ul>' +
+
+'<h2>3. JVM (Java Virtual Machine) Architecture &amp; Bytecode Execution</h2>' +
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 235" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="14" y="20" width="160" height="72" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="94" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">1. Source Code</text>' +
+'<text x="94" y="64" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">Hello.java</text>' +
+'<text x="94" y="81" text-anchor="middle" font-size="9" fill="#444">javac Compiler &rarr;</text>' +
+'<rect x="14" y="112" width="160" height="78" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="94" y="137" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b36b00">2. Java Bytecode</text>' +
+'<text x="94" y="156" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">Hello.class</text>' +
+'<text x="94" y="175" text-anchor="middle" font-size="9" fill="#444">Platform-Independent</text>' +
+'<line x1="174" y1="150" x2="210" y2="150" stroke="#2f8d46" stroke-width="2.5"/><polygon points="210,145 220,150 210,155" fill="#2f8d46"/>' +
+'<rect x="220" y="14" width="516" height="206" rx="10" fill="#fff" stroke="#1f6b33" stroke-width="2.2"/>' +
+'<text x="478" y="36" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">3. JAVA VIRTUAL MACHINE (JVM) INTERNALS</text>' +
+'<rect x="236" y="48" width="135" height="156" rx="6" fill="#e8f5ec" stroke="#2f8d46" stroke-width="1.6"/>' +
+'<text x="303" y="70" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1f6b33">Class Loader</text>' +
+'<text x="303" y="92" text-anchor="middle" font-size="9" fill="#222">1. Loading</text>' +
+'<text x="303" y="110" text-anchor="middle" font-size="9" fill="#222">2. Linking (Verify,</text>' +
+'<text x="303" y="124" text-anchor="middle" font-size="9" fill="#222">   Prepare, Resolve)</text>' +
+'<text x="303" y="142" text-anchor="middle" font-size="9" fill="#222">3. Initialization</text>' +
+'<text x="303" y="176" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#1f6b33">Bytecode Verifier</text>' +
+'<rect x="384" y="48" width="190" height="156" rx="6" fill="#fff8e6" stroke="#d9822b" stroke-width="1.6"/>' +
+'<text x="479" y="70" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b36b00">Runtime Data Areas</text>' +
+'<text x="479" y="92" text-anchor="middle" font-size="9.5" fill="#111">&bull; <b>Method Area:</b> Class metadata, static</text>' +
+'<text x="479" y="112" text-anchor="middle" font-size="9.5" fill="#111">&bull; <b>Heap Area:</b> All Objects &amp; Arrays</text>' +
+'<text x="479" y="132" text-anchor="middle" font-size="9.5" fill="#111">&bull; <b>JVM Stacks:</b> Local vars &amp; frames</text>' +
+'<text x="479" y="152" text-anchor="middle" font-size="9.5" fill="#111">&bull; <b>PC Registers:</b> Current instruction</text>' +
+'<text x="479" y="172" text-anchor="middle" font-size="9.5" fill="#111">&bull; <b>Native Method Stack:</b> C/C++ JNI</text>' +
+'<rect x="586" y="48" width="136" height="156" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1.6"/>' +
+'<text x="654" y="70" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c0392b">Execution Engine</text>' +
+'<text x="654" y="96" text-anchor="middle" font-size="9.5" fill="#222">&bull; <b>Interpreter:</b></text>' +
+'<text x="654" y="110" text-anchor="middle" font-size="9" fill="#333">  Line-by-line exec</text>' +
+'<text x="654" y="132" text-anchor="middle" font-size="9.5" fill="#222">&bull; <b>JIT Compiler:</b></text>' +
+'<text x="654" y="146" text-anchor="middle" font-size="9" fill="#333">  Hotspots &rarr; Native</text>' +
+'<text x="654" y="172" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c0392b">&bull; Garbage Collector</text>' +
+'</svg>' +
+'<figcaption>Figure 1.1: Complete Java Compilation &amp; JVM Architecture (Class Loader, Runtime Memory Areas, Interpreter, JIT Compiler &amp; Garbage Collector).</figcaption>' +
+'</figure>' +
+
+'<p><b>JDK vs. JRE vs. JVM:</b> <code>JVM</code> executes bytecode; <code>JRE = JVM + Core Class Libraries</code> (needed to run Java apps); <code>JDK = JRE + Development Tools</code> (<code>javac</code> compiler, <code>javadoc</code>, debugger).</p>' +
+
+pc(
+  ['<b>True Platform Independence (WORA):</b> Bytecode (<code>.class</code>) compiled on Windows executes identically on Linux, macOS, and cloud servers without recompilation.',
+   '<b>Automatic Garbage Collection &amp; Security:</b> Eliminates manual <code>free()</code> memory leaks and blocks pointer-tampering attacks via the Bytecode Verifier.'],
+  ['<b>JVM Startup &amp; Memory Overhead:</b> Launching a JVM process requires more RAM and cold-start time than native C/C++ binaries.',
+   '<b>Unpredictable GC Pauses:</b> Automatic Garbage Collection can briefly pause application threads during full heap sweeps.']
+)
+);
+
+/* TOPIC 2: DATA TYPES, VARIABLES, SCOPE/LIFETIME, TYPE CONVERSION & CASTING */
+add('Unit I','2. Data Types, Variables, Scope & Lifetime, Type Conversion & Casting',
+'<h2>1. Java Primitive Data Types (8 Built-in Types)</h2>' +
+'<p>Java is a <b>statically, strongly typed</b> language—every variable must be declared with a fixed data type before use, ensuring identical bit widths across every operating system:</p>' +
+'<div class="tw"><table>' +
+'<tr><th>Category</th><th>Data Type</th><th>Size</th><th>Default Value</th><th>Range / Precision</th></tr>' +
+'<tr><td rowspan="4"><b>Integer</b></td><td><code>byte</code></td><td>1 byte (8-bit)</td><td><code>0</code></td><td><code>-128</code> to <code>127</code></td></tr>' +
+'<tr><td><code>short</code></td><td>2 bytes (16-bit)</td><td><code>0</code></td><td><code>-32,768</code> to <code>32,767</code></td></tr>' +
+'<tr><td><code>int</code></td><td>4 bytes (32-bit)</td><td><code>0</code></td><td><code>-2<sup>31</sup></code> to <code>2<sup>31</sup>-1</code> (~&plusmn;2.14 billion)</td></tr>' +
+'<tr><td><code>long</code></td><td>8 bytes (64-bit)</td><td><code>0L</code></td><td><code>-2<sup>63</sup></code> to <code>2<sup>63</sup>-1</code> (suffix <code>L</code>)</td></tr>' +
+'<tr><td rowspan="2"><b>Floating-Point</b></td><td><code>float</code></td><td>4 bytes (32-bit)</td><td><code>0.0f</code></td><td>~6–7 decimal digits (IEEE 754, suffix <code>f</code>)</td></tr>' +
+'<tr><td><code>double</code></td><td>8 bytes (64-bit)</td><td><code>0.0d</code></td><td>~15 decimal digits (default for decimal literals)</td></tr>' +
+'<tr><td><b>Character</b></td><td><code>char</code></td><td>2 bytes (16-bit)</td><td><code>\'\\u0000\'</code></td><td>Unsigned Unicode UTF-16 (<code>0</code> to <code>65,535</code>)</td></tr>' +
+'<tr><td><b>Boolean</b></td><td><code>boolean</code></td><td>1 bit (logical)</td><td><code>false</code></td><td>Strictly <code>true</code> or <code>false</code> (cannot cast to <code>int</code>)</td></tr>' +
+'</table></div>' +
+
+'<h2>2. Variables: Types, Scope &amp; Lifetime</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Variable Type</th><th>Where Declared</th><th>Scope (Visibility)</th><th>Lifetime (Memory Duration)</th></tr>' +
+'<tr><td><b>1. Local Variable</b></td><td>Inside a method, constructor, or block <code>{ }</code></td><td>Strictly inside that block/method only; <b>no default value</b> (must initialize before reading)</td><td>Created when block/method enters; destroyed immediately when it exits (JVM Stack)</td></tr>' +
+'<tr><td><b>2. Instance Variable</b></td><td>Inside a class, outside any method (without <code>static</code>)</td><td>Accessible across all non-static methods of the class (controlled by access modifiers)</td><td>Created per object with <code>new</code> (Heap); destroyed when object is garbage-collected</td></tr>' +
+'<tr><td><b>3. Static (Class) Variable</b></td><td>Inside a class with the <code>static</code> keyword</td><td>Shared single copy across all instances of the class (<code>ClassName.var</code>)</td><td>Created when class loads into Method Area; lives until JVM shuts down</td></tr>' +
+'</table></div>' +
+
+'<h2>3. Type Conversion (Widening) vs. Type Casting (Narrowing)</h2>' +
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 140" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="16" y="18" width="718" height="44" rx="6" fill="#e8f5ec" stroke="#2f8d46" stroke-width="1.8"/>' +
+'<text x="375" y="36" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">Implicit Widening Conversion (Automatic &bull; Safe &bull; No Data Loss):</text>' +
+'<text x="375" y="53" text-anchor="middle" font-size="11" font-family="Consolas,monospace" font-weight="bold" fill="#111">byte (1B) &rarr; short (2B) &rarr; int (4B) &rarr; long (8B) &rarr; float (4B) &rarr; double (8B)</text>' +
+'<rect x="16" y="76" width="718" height="46" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1.8"/>' +
+'<text x="375" y="94" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">Explicit Narrowing Casting (Manual (targetType) &bull; Possible Truncation/Overflow):</text>' +
+'<text x="375" y="112" text-anchor="middle" font-size="11" font-family="Consolas,monospace" font-weight="bold" fill="#111">double &rarr; float &rarr; long &rarr; int &rarr; short &rarr; byte   |   Ex: int x = (int) 98.75; // x = 98</text>' +
+'</svg>' +
+'<figcaption>Figure 1.2: Implicit Widening Type Conversion vs. Explicit Narrowing Type Casting Hierarchy in Java.</figcaption>' +
+'</figure>' +
+
+c('public class TypeCastingDemo {\n' +
+  '    static int collegeCode = 4012; // Static variable (Class lifetime)\n' +
+  '    String studentName = "Ananya"; // Instance variable (Object lifetime)\n' +
+  '    public static void main(String[] args) {\n' +
+  '        int marks = 92;                // Local variable\n' +
+  '        double exactAvg = marks;       // Implicit Widening: int -> double (92.0)\n' +
+  '        double pi = 3.14159;\n' +
+  '        int truncatedPi = (int) pi;    // Explicit Narrowing Cast: double -> int (3)\n' +
+  '        System.out.println("Widened: " + exactAvg + " | Casted: " + truncatedPi);\n' +
+  '    }\n' +
+  '}',
+  '<pre style="margin:0;background:transparent">Widened: 92.0 | Casted: 3</pre>',
+  'Java Type Conversion & Variable Scope Example') +
+
+pc(
+  ['<b>Compile-time type safety:</b> Java catches incompatible assignments and accidental precision loss at compile time before the program runs.',
+   '<b>Predictable memory layout:</b> Fixed primitive sizes prevent 32-bit vs. 64-bit integer overflow bugs across platforms.'],
+  ['<b>Strict local initialization rule:</b> Uninitialized local variables trigger a compile-time error instead of auto-defaulting.',
+   '<b>Explicit casting truncation:</b> Narrowing a large <code>long</code> or <code>double</code> into a <code>byte</code> silently discards high-order bits or decimal fractions.']
+)
+);
+
+/* TOPIC 3: ARRAYS, OPERATORS, CONTROL STATEMENTS & SIMPLE JAVA PROGRAM */
+add('Unit I','3. Arrays, Operators, Control Statements & Simple Java Program',
+'<h2>1. Operators &amp; Control Statements in Java</h2>' +
+'<ul>' +
+'<li><b>Java Operators:</b> (1) <b>Arithmetic:</b> <code>+ &minus; * / % ++ --</code>, (2) <b>Relational:</b> <code>== != &gt; &lt; &gt;= &lt;=</code>, (3) <b>Logical (Short-Circuit):</b> <code>&amp;&amp; || !</code>, (4) <b>Bitwise &amp; Shift:</b> <code>&amp; | ^ ~ &lt;&lt; &gt;&gt; &gt;&gt;&gt;</code> (unsigned right shift), (5) <b>Assignment:</b> <code>= += -= *= /=</code>, (6) <b>Ternary:</b> <code>cond ? expr1 : expr2</code>, and (7) <b>Type Comparison:</b> <code>instanceof</code>.</li>' +
+'<li><b>Control Statements:</b>' +
+'<ul>' +
+'<li><b>Selection Statements:</b> <code>if</code>, <code>if-else</code>, <code>else-if</code> ladder, and <code>switch</code> (supports <code>byte, short, int, char, String, enum</code>).</li>' +
+'<li><b>Iteration (Loop) Statements:</b> <code>for</code>, <code>while</code>, <code>do-while</code>, and <b>Enhanced For-Each Loop</b> (<code>for (int x : arr)</code>).</li>' +
+'<li><b>Jump Statements:</b> <code>break</code> (exits loop/switch; also supports labeled <code>break outer;</code>), <code>continue</code> (skips current iteration), and <code>return</code>.</li>' +
+'</ul>' +
+'</li>' +
+'</ul>' +
+
+'<h2>2. Java Arrays (1-D, 2-D &amp; Jagged Arrays)</h2>' +
+'<p>In Java, an <b>Array</b> is a fixed-size, homogeneous <b>Object</b> allocated dynamically on the <b>Heap</b> using <code>new</code>, storing its element count in a built-in read-only <code>.length</code> property:</p>' +
+'<ul>' +
+'<li><b>1-D Array:</b> <code>int[] scores = {85, 92, 78, 95};</code> or <code>int[] scores = new int[4];</code></li>' +
+'<li><b>2-D &amp; Jagged Arrays:</b> Java implements 2-D arrays as an <i>array of arrays</i>, allowing rows of unequal column lengths (<b>Jagged Arrays</b>): <code>int[][] jagged = new int[3][]; jagged[0] = new int[2]; jagged[1] = new int[4];</code></li>' +
+'</ul>' +
+
+'<h2>3. Anatomy of a Simple Java Program</h2>' +
+c('public class HelloWorld {\n' +
+  '    // public: accessible by JVM from outside\n' +
+  '    // static: JVM invokes main() without creating an object first\n' +
+  '    // void: returns nothing to the OS\n' +
+  '    // String[] args: captures command-line arguments\n' +
+  '    public static void main(String[] args) {\n' +
+  '        int[] marks = {88, 94, 79, 91};\n' +
+  '        int sum = 0;\n' +
+  '        for (int m : marks) {   // Enhanced for-each loop\n' +
+  '            sum += m;\n' +
+  '        }\n' +
+  '        double avg = (double) sum / marks.length;\n' +
+  '        System.out.println("Average Marks = " + avg);\n' +
+  '    }\n' +
+  '}',
+  '<pre style="margin:0;background:transparent">Average Marks = 88.0</pre>',
+  'Simple Java Program with Array & Enhanced For-Each Loop') +
+
+pc(
+  ['<b>Built-in array bounds checking:</b> Accessing <code>arr[5]</code> on a 4-element array throws <code>ArrayIndexOutOfBoundsException</code> safely instead of corrupting memory like C/C++.',
+   '<b>Enhanced for-each loop &amp; String switch:</b> Clean, bug-free traversal and readable multi-way branching.'],
+  ['<b>Fixed array size:</b> Once created, a Java array\'s length cannot grow or shrink dynamically (requiring <code>ArrayList</code> for dynamic resizing).']
+)
+);
+
+/* TOPIC 4: CONSTRUCTORS, METHODS, STATIC BLOCK/DATA/METHOD, STRING & STRINGBUFFER */
+add('Unit I','4. Constructors, Methods, Static Members, String & StringBuffer Classes',
+'<h2>1. Constructors &amp; Methods</h2>' +
+'<ul>' +
+'<li><b>Methods:</b> Named blocks of executable behavior inside a class: <code>returnType methodName(paramList) { body }</code>. Java passes all arguments strictly <b>by value</b> (for objects, the object reference is passed by value).</li>' +
+'<li><b>Constructors:</b> Special initialization blocks invoked automatically when <code>new ClassName()</code> allocates an object on the Heap:' +
+'<ul>' +
+'<li>Must have the <b>exact same name as the class</b> and <b>no return type</b> (not even <code>void</code>).</li>' +
+'<li><b>Three Types:</b> (1) <b>Default Constructor</b> (auto-injected by <code>javac</code> only if no constructor is defined), (2) <b>No-Argument Constructor</b>, and (3) <b>Parameterized Constructor</b> (supports Constructor Overloading).</li>' +
+'</ul>' +
+'</li>' +
+'</ul>' +
+
+'<h2>2. Static Keyword: Static Block, Static Data &amp; Static Method</h2>' +
+'<p>The <code>static</code> modifier binds members to the <b>Class itself</b> (stored once in the JVM Method Area) rather than to individual object instances:</p>' +
+'<div class="tw"><table>' +
+'<tr><th>Static Construct</th><th>Execution Timing &amp; Rules</th></tr>' +
+'<tr><td><b>Static Block</b><br><code>static { ... }</code></td><td>Executes <b>automatically once</b> when the class is first loaded into JVM memory—<i>even before <code>main()</code> runs</i>. Used to initialize static variables or load native drivers.</td></tr>' +
+'<tr><td><b>Static Data (Variable)</b><br><code>static int count = 0;</code></td><td>Single shared memory copy shared across all objects of the class (e.g., object counters, constants).</td></tr>' +
+'<tr><td><b>Static Method</b><br><code>static void show()</code></td><td>Invoked directly via <code>ClassName.show()</code> without creating an object. <b>Restriction:</b> Cannot access non-static instance variables/methods directly and cannot use <code>this</code> or <code>super</code>.</td></tr>' +
+'</table></div>' +
+
+'<h2>3. String vs. StringBuffer (and StringBuilder) Classes</h2>' +
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 185" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="18" width="342" height="148" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="189" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">String Class (Immutable)</text>' +
+'<text x="189" y="66" text-anchor="middle" font-size="10" fill="#111">&bull; Stored in <b>String Constant Pool (SCP)</b></text>' +
+'<text x="189" y="84" text-anchor="middle" font-size="10" fill="#111">&bull; Once created, characters <b>cannot change</b></text>' +
+'<text x="189" y="102" text-anchor="middle" font-size="10" fill="#111">&bull; <code>s = s + " World"</code> creates a NEW object</text>' +
+'<text x="189" y="138" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">Thread-Safe &bull; Best for Constant Keys/Text</text>' +
+'<rect x="390" y="18" width="342" height="148" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="561" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">StringBuffer Class (Mutable)</text>' +
+'<text x="561" y="66" text-anchor="middle" font-size="10" fill="#111">&bull; Allocated on standard Heap (default cap: 16)</text>' +
+'<text x="561" y="84" text-anchor="middle" font-size="10" fill="#111">&bull; Modifies characters <b>in-place</b> (no garbage)</text>' +
+'<text x="561" y="102" text-anchor="middle" font-size="10" fill="#111">&bull; <code>append(), insert(), reverse(), delete()</code></text>' +
+'<text x="561" y="138" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Synchronized (Thread-Safe) &bull; Fast Loops</text>' +
+'</svg>' +
+'<figcaption>Figure 1.3: Architectural Comparison between Immutable <code>String</code> (String Constant Pool) and Mutable, Thread-Safe <code>StringBuffer</code>.</figcaption>' +
+'</figure>' +
+
+c('public class StaticAndStringDemo {\n' +
+  '    static int objCount = 0;\n' +
+  '    String title;\n' +
+  '    static { System.out.println("1. Static block executed at class load!"); }\n' +
+  '    StaticAndStringDemo(String t) { title = t; objCount++; }\n' +
+  '    public static void main(String[] args) {\n' +
+  '        StaticAndStringDemo a = new StaticAndStringDemo("Java");\n' +
+  '        String s = "Hello";\n' +
+  '        s.concat(" World"); // Ignored because String is immutable!\n' +
+  '        StringBuffer sb = new StringBuffer("Hello");\n' +
+  '        sb.append(" World").reverse();\n' +
+  '        System.out.println("2. Objects: " + objCount + " | String: " + s + " | StringBuffer: " + sb);\n' +
+  '    }\n' +
+  '}',
+  '<pre style="margin:0;background:transparent">1. Static block executed at class load!\n2. Objects: 1 | String: Hello | StringBuffer: dlroW olleH</pre>',
+  'Java Static Block, Constructor, String & StringBuffer Output') +
+
+pc(
+  ['<b>String Immutability:</b> Enables String Constant Pool memory deduplication, safe hashcode caching in <code>HashMap</code>, and inherent thread safety.',
+   '<b>StringBuffer Mutability:</b> Prevents O(N<sup>2</sup>) temporary garbage objects when concatenating thousands of strings inside loops.'],
+  ['<b>Repeated String concatenation penalty:</b> Using <code>+</code> on <code>String</code> inside a large loop creates thousands of discarded objects, slowing down GC.',
+   '<b>StringBuffer synchronization overhead:</b> Because all <code>StringBuffer</code> methods are synchronized, single-threaded code runs slightly faster using unsynchronized <code>StringBuilder</code>.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit I (Java Basics)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Java Programs, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Java Programming Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

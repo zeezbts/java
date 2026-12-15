@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Programming: Unit III (Multithreading & I/O Streams) In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:305px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Java Programming &mdash; Unit III (Multithreading &amp; I/O Streams)</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Java Code Example & Execution Output')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Console Output</b><div class="render"><pre style="background:transparent;padding:0;margin:0">'+e(out.trim())+'</pre></div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: MULTITHREADED PROGRAMMING — THREAD CLASS, RUNNABLE INTERFACE & LIFECYCLE */
+add('Unit III','1. Multithreaded Programming: Thread Class, Runnable Interface & Lifecycle',
+'<h2>1. Multitasking vs. Multithreading</h2>' +
+'<p>Java provides built-in language and JVM support for <b>Multithreaded Programming</b>. A <b>Thread</b> is the smallest lightweight unit of execution inside a process. Multiple threads within the same Java program share the same <b>Heap memory</b> and open files while maintaining separate <b>JVM Call Stacks</b> and Program Counters.</p>' +
+
+'<div class="tw"><table>' +
+'<tr><th>Feature</th><th>Process-Based Multitasking</th><th>Thread-Based Multithreading</th></tr>' +
+'<tr><td><b>Memory Space</b></td><td>Each process gets an isolated OS address space (heavyweight).</td><td>Threads share the same process Heap &amp; static memory (lightweight).</td></tr>' +
+'<tr><td><b>Context Switch</b></td><td>Expensive OS kernel switch between separate page tables.</td><td>Fast low-overhead switch within the same JVM process.</td></tr>' +
+'<tr><td><b>Communication</b></td><td>Requires slow IPC (pipes, sockets, shared files).</td><td>Direct, fast communication via shared objects and <code>wait()/notify()</code>.</td></tr>' +
+'</table></div>' +
+
+'<h2>2. Java Thread Lifecycle (Thread States)</h2>' +
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 225" xmlns="http://www.w3.org/2000/svg">' +
+'<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2f8d46"/></marker></defs>' +
+'<rect x="18" y="88" width="110" height="44" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="73" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#b36b00">1. NEW</text>' +
+'<text x="73" y="123" text-anchor="middle" font-size="9" fill="#333">new Thread()</text>' +
+'<line x1="128" y1="110" x2="178" y2="110" stroke="#2f8d46" stroke-width="2" marker-end="url(#arr)"/>' +
+'<text x="153" y="103" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">start()</text>' +
+'<rect x="182" y="88" width="130" height="44" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="247" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">2. RUNNABLE</text>' +
+'<text x="247" y="123" text-anchor="middle" font-size="9" fill="#333">Ready for CPU</text>' +
+'<line x1="312" y1="103" x2="368" y2="103" stroke="#2f8d46" stroke-width="2" marker-end="url(#arr)"/>' +
+'<text x="340" y="96" text-anchor="middle" font-size="8.5" fill="#1f6b33">Scheduler</text>' +
+'<line x1="368" y1="118" x2="312" y2="118" stroke="#2f8d46" stroke-width="2" marker-end="url(#arr)"/>' +
+'<text x="340" y="131" text-anchor="middle" font-size="8.5" fill="#1f6b33">yield()</text>' +
+'<rect x="372" y="88" width="130" height="44" rx="8" fill="#e8f5ec" stroke="#1f6b33" stroke-width="2.5"/>' +
+'<text x="437" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">3. RUNNING</text>' +
+'<text x="437" y="123" text-anchor="middle" font-size="9" fill="#333">Executing run()</text>' +
+'<line x1="502" y1="110" x2="562" y2="110" stroke="#c0392b" stroke-width="2" marker-end="url(#arr)"/>' +
+'<text x="532" y="103" text-anchor="middle" font-size="8.5" fill="#c0392b">run() ends</text>' +
+'<rect x="566" y="88" width="160" height="44" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="646" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">5. TERMINATED</text>' +
+'<text x="646" y="123" text-anchor="middle" font-size="9" fill="#333">Dead State</text>' +
+'<rect x="275" y="166" width="230" height="46" rx="8" fill="#fff" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="390" y="186" text-anchor="middle" font-size="11" font-weight="bold" fill="#b36b00">4. BLOCKED / WAITING</text>' +
+'<text x="390" y="201" text-anchor="middle" font-size="9" fill="#333">sleep(), wait(), join(), I/O lock</text>' +
+'<line x1="437" y1="132" x2="437" y2="164" stroke="#d9822b" stroke-width="2" marker-end="url(#arr)"/>' +
+'<line x1="315" y1="166" x2="265" y2="134" stroke="#2f8d46" stroke-width="2" marker-end="url(#arr)"/>' +
+'<text x="255" y="156" text-anchor="middle" font-size="8.5" fill="#1f6b33">notify() / timeout</text>' +
+'</svg>' +
+'<figcaption>Figure 3.1: Java Thread Lifecycle showing New, Runnable, Running, Blocked/Waiting, and Terminated states.</figcaption>' +
+'</figure>' +
+
+'<h2>3. Two Ways to Create a Thread in Java</h2>' +
+'<ol>' +
+'<li><b>Extending <code>java.lang.Thread</code> Class:</b> Create a subclass of <code>Thread</code>, override <code>public void run()</code>, instantiate it, and invoke <code>start()</code> (never call <code>run()</code> directly, which executes synchronously on the main thread).</li>' +
+'<li><b>Implementing <code>java.lang.Runnable</code> Interface (Recommended):</b> Implement <code>run()</code> in a class and pass its instance to <code>new Thread(target)</code>. Preferred because Java allows single inheritance only—implementing <code>Runnable</code> still lets your class extend another base class.</li>' +
+'</ol>' +
+
+c('class DownloadTask extends Thread {\n' +
+  '    public void run() {\n' +
+  '        System.out.println("Thread Class: " + Thread.currentThread().getName());\n' +
+  '    }\n' +
+  '}\n' +
+  'class UploadTask implements Runnable {\n' +
+  '    public void run() {\n' +
+  '        System.out.println("Runnable Interface: " + Thread.currentThread().getName());\n' +
+  '    }\n' +
+  '}\n' +
+  'public class ThreadDemo {\n' +
+  '    public static void main(String[] args) throws InterruptedException {\n' +
+  '        DownloadTask t1 = new DownloadTask();\n' +
+  '        Thread t2 = new Thread(new UploadTask(), "Worker-2");\n' +
+  '        t1.setPriority(Thread.MAX_PRIORITY); // Priority 1 to 10 (NORM_PRIORITY = 5)\n' +
+  '        t1.start(); t2.start();\n' +
+  '        t1.join(); t2.join(); // Main thread waits for both to finish\n' +
+  '        System.out.println("All tasks completed.");\n' +
+  '    }\n' +
+  '}',
+  'Thread Class: Thread-0\nRunnable Interface: Worker-2\nAll tasks completed.',
+  'Java Thread Creation: Extending Thread vs. Implementing Runnable') +
+
+pc(
+  ['<b>Maximum CPU utilization:</b> Keeps multi-core CPUs busy while one thread waits for network or disk I/O.',
+   '<b>Responsive GUIs &amp; Servers:</b> Background worker threads prevent UI freezes and handle thousands of concurrent web clients.'],
+  ['<b>Race conditions &amp; non-determinism:</b> Unsynchronized threads mutating shared data produce unpredictable bugs that are hard to reproduce.']
+)
+);
+
+/* TOPIC 2: SYNCHRONIZATION, INTER-THREAD COMMUNICATION & DEADLOCK */
+add('Unit III','2. Synchronization, Inter-Thread Communication & Deadlock',
+'<h2>1. Thread Synchronization (Preventing Race Conditions)</h2>' +
+'<p>When multiple threads read and modify a shared object simultaneously (such as a bank balance or ticket counter), interleaved execution causes a <b>Race Condition</b>. Java solves this using an intrinsic object lock called a <b>Monitor</b> via the <code>synchronized</code> keyword:</p>' +
+'<ul>' +
+'<li><b>Synchronized Method:</b> Locks the entire instance (<code>this</code>) while the method runs: <code>public synchronized void withdraw(int amt) { ... }</code>. (For <code>static synchronized</code> methods, the lock is placed on the <code>ClassName.class</code> object.)</li>' +
+'<li><b>Synchronized Statement (Synchronized Block):</b> Locks only the critical section of code on a specified object reference, reducing lock contention and improving throughput: <code>synchronized(sharedObj) { /* critical section */ }</code>.</li>' +
+'</ul>' +
+
+'<h2>2. Inter-Thread Communication &amp; Deadlock</h2>' +
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="16" y="18" width="350" height="170" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="191" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">Inter-Thread Communication (Object Class)</text>' +
+'<rect x="34" y="60" width="120" height="50" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="1.5"/>' +
+'<text x="94" y="82" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1f6b33">Consumer Thread</text>' +
+'<text x="94" y="98" text-anchor="middle" font-size="9" fill="#333">calls wait()</text>' +
+'<rect x="226" y="60" width="120" height="50" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="1.5"/>' +
+'<text x="286" y="82" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1f6b33">Producer Thread</text>' +
+'<text x="286" y="98" text-anchor="middle" font-size="9" fill="#333">calls notifyAll()</text>' +
+'<line x1="226" y1="85" x2="156" y2="85" stroke="#1f6b33" stroke-width="2" marker-end="url(#arr)"/>' +
+'<text x="191" y="78" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#1f6b33">Wakes up</text>' +
+'<text x="191" y="138" text-anchor="middle" font-size="9.5" fill="#222">Must be called inside a <b>synchronized</b> block!</text>' +
+'<text x="191" y="156" text-anchor="middle" font-size="9" fill="#333">wait() releases the monitor lock immediately;</text>' +
+'<text x="191" y="171" text-anchor="middle" font-size="9" fill="#333">sleep() does NOT release any lock.</text>' +
+
+'<rect x="384" y="18" width="350" height="170" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="559" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">Deadlock (Circular Lock Wait)</text>' +
+'<rect x="404" y="64" width="105" height="44" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.5"/>' +
+'<text x="456" y="84" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">Thread A</text>' +
+'<text x="456" y="99" text-anchor="middle" font-size="9" fill="#222">Holds Lock 1</text>' +
+'<rect x="610" y="64" width="105" height="44" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.5"/>' +
+'<text x="662" y="84" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">Thread B</text>' +
+'<text x="662" y="99" text-anchor="middle" font-size="9" fill="#222">Holds Lock 2</text>' +
+'<line x1="509" y1="76" x2="608" y2="76" stroke="#c0392b" stroke-width="1.8" marker-end="url(#arr)"/>' +
+'<text x="559" y="70" text-anchor="middle" font-size="8.5" fill="#c0392b">Wants Lock 2 &rarr;</text>' +
+'<line x1="610" y1="98" x2="511" y2="98" stroke="#c0392b" stroke-width="1.8" marker-end="url(#arr)"/>' +
+'<text x="559" y="112" text-anchor="middle" font-size="8.5" fill="#c0392b">&larr; Wants Lock 1</text>' +
+'<text x="559" y="145" text-anchor="middle" font-size="9.5" fill="#222">Both threads freeze forever!</text>' +
+'<text x="559" y="164" text-anchor="middle" font-size="9" font-weight="bold" fill="#c0392b">Fix: Always acquire locks in identical order.</text>' +
+'</svg>' +
+'<figcaption>Figure 3.2: Producer-Consumer Inter-Thread Communication (wait/notify) vs. Circular Deadlock Condition.</figcaption>' +
+'</figure>' +
+
+'<ul>' +
+'<li><b><code>wait()</code>, <code>notify()</code> &amp; <code>notifyAll()</code>:</b> Defined in <code>java.lang.Object</code> (not <code>Thread</code>) because every Java object possesses a monitor lock. <code>wait()</code> puts the current thread into the Waiting state and <b>releases its lock</b> until another thread invokes <code>notify()</code> or <code>notifyAll()</code> on the same object.</li>' +
+'<li><b>Deadlock:</b> Occurs when two or more threads hold locks and wait forever for each other\'s locks in a circular dependency (Mutual Exclusion, Hold-and-Wait, No Preemption, Circular Wait).</li>' +
+'</ul>' +
+
+c('class SharedBuffer {\n' +
+  '    private int data;\n' +
+  '    private boolean available = false;\n' +
+  '    public synchronized void produce(int val) throws InterruptedException {\n' +
+  '        while (available) wait(); // Wait until consumer reads data\n' +
+  '        data = val; available = true;\n' +
+  '        System.out.println("Produced: " + data);\n' +
+  '        notify(); // Wake up consumer\n' +
+  '    }\n' +
+  '    public synchronized void consume() throws InterruptedException {\n' +
+  '        while (!available) wait(); // Wait until producer writes data\n' +
+  '        available = false;\n' +
+  '        System.out.println("Consumed: " + data);\n' +
+  '        notify(); // Wake up producer\n' +
+  '    }\n' +
+  '}',
+  'Produced: 100\nConsumed: 100',
+  'Producer-Consumer Synchronization with wait() and notify()') +
+
+pc(
+  ['<b>Guaranteed data integrity:</b> Prevents corrupted shared balances and eliminates busy-waiting CPU loops via <code>wait()/notify()</code>.'],
+  ['<b>Lock contention &amp; Deadlock risk:</b> Over-synchronizing serializes threads (reducing parallelism), and nested locks in inconsistent order can deadlock the JVM.']
+)
+);
+
+/* TOPIC 3: I/O STREAMS — BYTE & CHARACTER STREAMS, CONSOLE I/O & FILE HANDLING */
+add('Unit III','3. I/O Streams: Byte & Character Streams, Console I/O & File Handling',
+'<h2>1. Concept of Streams &amp; Stream Class Hierarchy</h2>' +
+'<p>In <code>java.io</code>, a <b>Stream</b> is an ordered sequence of data flowing from a <b>Source</b> (keyboard, file, network socket) to a <b>Destination</b> (console, file, memory). Java divides I/O streams into two fundamental families:</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="275" y="14" width="200" height="34" rx="6" fill="#1f6b33"/>' +
+'<text x="375" y="36" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">java.io STREAM HIERARCHY</text>' +
+'<line x1="375" y1="48" x2="375" y2="66" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="185" y1="66" x2="565" y2="66" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="185" y1="66" x2="185" y2="82" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="565" y1="66" x2="565" y2="82" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="18" y="82" width="335" height="118" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="185" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">1. Byte Streams (8-bit Raw Binary)</text>' +
+'<text x="185" y="126" text-anchor="middle" font-size="10" fill="#111">Base Classes: <b>InputStream</b> &amp; <b>OutputStream</b></text>' +
+'<text x="185" y="144" text-anchor="middle" font-size="9.5" fill="#222">FileInputStream, FileOutputStream,</text>' +
+'<text x="185" y="160" text-anchor="middle" font-size="9.5" fill="#222">BufferedInputStream, DataInputStream</text>' +
+'<text x="185" y="185" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">Images, Audio, Video, PDFs &amp; .class files</text>' +
+'<rect x="397" y="82" width="335" height="118" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="564" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">2. Character Streams (16-bit Unicode)</text>' +
+'<text x="564" y="126" text-anchor="middle" font-size="10" fill="#111">Base Classes: <b>Reader</b> &amp; <b>Writer</b></text>' +
+'<text x="564" y="144" text-anchor="middle" font-size="9.5" fill="#222">FileReader, FileWriter, BufferedReader,</text>' +
+'<text x="564" y="160" text-anchor="middle" font-size="9.5" fill="#222">InputStreamReader, PrintWriter</text>' +
+'<text x="564" y="185" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Text files, JSON, XML, CSV &amp; Multi-Language</text>' +
+'</svg>' +
+'<figcaption>Figure 3.3: Java I/O Byte Streams (InputStream/OutputStream) vs. Character Streams (Reader/Writer).</figcaption>' +
+'</figure>' +
+
+'<h2>2. Reading Console Input, Writing Console Output &amp; File Handling</h2>' +
+'<ul>' +
+'<li><b>Predefined Standard Streams:</b> <code>System.in</code> (<code>InputStream</code> connected to keyboard), <code>System.out</code> (<code>PrintStream</code> for standard console output), and <code>System.err</code> (<code>PrintStream</code> for error output).</li>' +
+'<li><b>Console Input Approaches:</b> Wrapping <code>System.in</code> inside <code>new BufferedReader(new InputStreamReader(System.in))</code> for fast line reading via <code>readLine()</code>, or using <code>java.util.Scanner</code> (<code>nextInt()</code>, <code>nextLine()</code>).</li>' +
+'<li><b>File Handling:</b> <code>java.io.File</code> inspects file/directory metadata (<code>exists()</code>, <code>length()</code>, <code>mkdir()</code>, <code>delete()</code>), while <code>FileWriter</code>/<code>BufferedWriter</code> and <code>FileReader</code>/<code>BufferedReader</code> (or <code>FileInputStream</code>/<code>FileOutputStream</code>) read and write file contents—ideally inside a <b>try-with-resources</b> block so streams auto-close safely.</li>' +
+'</ul>' +
+
+c('import java.io.*;\n' +
+  'public class FileAndConsoleDemo {\n' +
+  '    public static void main(String[] args) {\n' +
+  '        // 1. Writing text to a file using try-with-resources\n' +
+  '        try (BufferedWriter bw = new BufferedWriter(new FileWriter("notes.txt"))) {\n' +
+  '            bw.write("Unit III: Java I/O Streams");\n' +
+  '            bw.newLine();\n' +
+  '            bw.write("Character streams handle 16-bit Unicode cleanly.");\n' +
+  '        } catch (IOException e) { e.printStackTrace(); }\n\n' +
+  '        // 2. Reading text back line-by-line\n' +
+  '        try (BufferedReader br = new BufferedReader(new FileReader("notes.txt"))) {\n' +
+  '            String line;\n' +
+  '            while ((line = br.readLine()) != null) {\n' +
+  '                System.out.println(line);\n' +
+  '            }\n' +
+  '        } catch (IOException e) { e.printStackTrace(); }\n' +
+  '    }\n' +
+  '}',
+  'Unit III: Java I/O Streams\nCharacter streams handle 16-bit Unicode cleanly.',
+  'Java File Handling with BufferedWriter & BufferedReader') +
+
+pc(
+  ['<b>Decorator wrapper pattern:</b> Wrapping raw streams inside <code>BufferedReader</code> / <code>BufferedOutputStream</code> batches disk reads in memory, accelerating I/O dramatically.',
+   '<b>Full Unicode internationalization:</b> Character streams automatically convert between local file encodings (UTF-8) and Java\'s 16-bit Unicode <code>char</code>.'],
+  ['<b>Verbose boilerplate &amp; checked exceptions:</b> Classic <code>java.io</code> requires chaining multiple wrapper objects and catching <code>IOException</code> on every operation.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit III (Threads & I/O)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Java Examples, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Java Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

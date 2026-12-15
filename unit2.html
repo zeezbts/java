@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Programming: Unit II (Inheritance, Packages, Interfaces & Exception Handling) In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Java Programming &mdash; Unit II (Inheritance, Packages, Interfaces &amp; Exceptions)</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Worked Java Example & Output')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Console Output</b><div class="render"><pre style="margin:0;background:none;padding:0;font-family:Consolas,monospace;font-size:.86rem">'+e(out.trim())+'</pre></div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: INHERITANCE — BASIC CONCEPTS, TYPES, ACCESS RULES, THIS & SUPER */
+add('Unit II','1. Inheritance: Concepts, Types, Access Rules, this & super',
+'<h2>1. Basic Concepts &amp; Types of Inheritance in Java</h2>' +
+'<p><b>Inheritance</b> is an OOP mechanism in which a new class (<b>Subclass / Child / Derived Class</b>) acquires the fields and methods of an existing class (<b>Superclass / Parent / Base Class</b>) using the <code>extends</code> keyword, establishing an <b>IS-A relationship</b> (e.g., <i>Manager IS-A Employee</i>). Every Java class implicitly inherits from <code>java.lang.Object</code>.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 230" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="14" y="18" width="136" height="194" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="82" y="40" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">1. Single</text>' +
+'<rect x="52" y="56" width="60" height="28" rx="4" fill="#fff" stroke="#2f8d46"/><text x="82" y="74" text-anchor="middle" font-size="10.5" font-weight="bold">Class A</text>' +
+'<line x1="82" y1="112" x2="82" y2="86" stroke="#1f6b33" stroke-width="2"/><polygon points="78,90 82,84 86,90" fill="#1f6b33"/>' +
+'<rect x="52" y="112" width="60" height="28" rx="4" fill="#fff" stroke="#2f8d46"/><text x="82" y="130" text-anchor="middle" font-size="10.5" font-weight="bold">Class B</text>' +
+'<text x="82" y="186" text-anchor="middle" font-size="9.5" fill="#1f6b33">B extends A</text>' +
+
+'<rect x="160" y="18" width="136" height="194" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="228" y="40" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">2. Multilevel</text>' +
+'<rect x="198" y="52" width="60" height="24" rx="4" fill="#fff" stroke="#2f8d46"/><text x="228" y="68" text-anchor="middle" font-size="10" font-weight="bold">Class A</text>' +
+'<line x1="228" y1="96" x2="228" y2="78" stroke="#1f6b33" stroke-width="2"/><polygon points="224,82 228,76 232,82" fill="#1f6b33"/>' +
+'<rect x="198" y="96" width="60" height="24" rx="4" fill="#fff" stroke="#2f8d46"/><text x="228" y="112" text-anchor="middle" font-size="10" font-weight="bold">Class B</text>' +
+'<line x1="228" y1="140" x2="228" y2="122" stroke="#1f6b33" stroke-width="2"/><polygon points="224,126 228,120 232,126" fill="#1f6b33"/>' +
+'<rect x="198" y="140" width="60" height="24" rx="4" fill="#fff" stroke="#2f8d46"/><text x="228" y="156" text-anchor="middle" font-size="10" font-weight="bold">Class C</text>' +
+'<text x="228" y="186" text-anchor="middle" font-size="9.5" fill="#1f6b33">C &rarr; B &rarr; A</text>' +
+
+'<rect x="306" y="18" width="136" height="194" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="374" y="40" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">3. Hierarchical</text>' +
+'<rect x="344" y="54" width="60" height="26" rx="4" fill="#fff" stroke="#2f8d46"/><text x="374" y="71" text-anchor="middle" font-size="10" font-weight="bold">Class A</text>' +
+'<line x1="342" y1="112" x2="365" y2="82" stroke="#1f6b33" stroke-width="2"/>' +
+'<line x1="406" y1="112" x2="383" y2="82" stroke="#1f6b33" stroke-width="2"/>' +
+'<rect x="316" y="112" width="52" height="26" rx="4" fill="#fff" stroke="#2f8d46"/><text x="342" y="129" text-anchor="middle" font-size="10" font-weight="bold">Class B</text>' +
+'<rect x="380" y="112" width="52" height="26" rx="4" fill="#fff" stroke="#2f8d46"/><text x="406" y="129" text-anchor="middle" font-size="10" font-weight="bold">Class C</text>' +
+'<text x="374" y="186" text-anchor="middle" font-size="9.5" fill="#1f6b33">B &amp; C extend A</text>' +
+
+'<rect x="452" y="18" width="136" height="194" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="520" y="40" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">4. Multiple (Class)</text>' +
+'<rect x="462" y="54" width="52" height="26" rx="4" fill="#fff" stroke="#c0392b"/><text x="488" y="71" text-anchor="middle" font-size="10" font-weight="bold">Class A</text>' +
+'<rect x="526" y="54" width="52" height="26" rx="4" fill="#fff" stroke="#c0392b"/><text x="552" y="71" text-anchor="middle" font-size="10" font-weight="bold">Class B</text>' +
+'<line x1="510" y1="112" x2="488" y2="82" stroke="#c0392b" stroke-width="2" stroke-dasharray="3,2"/>' +
+'<line x1="530" y1="112" x2="552" y2="82" stroke="#c0392b" stroke-width="2" stroke-dasharray="3,2"/>' +
+'<rect x="490" y="112" width="60" height="26" rx="4" fill="#fff" stroke="#c0392b"/><text x="520" y="129" text-anchor="middle" font-size="10" font-weight="bold">Class C</text>' +
+'<text x="520" y="168" text-anchor="middle" font-size="9" font-weight="bold" fill="#c0392b">NOT via Classes</text>' +
+'<text x="520" y="186" text-anchor="middle" font-size="9" fill="#c0392b">(Use Interfaces)</text>' +
+
+'<rect x="598" y="18" width="138" height="194" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="667" y="40" text-anchor="middle" font-size="11" font-weight="bold" fill="#b36b00">5. Hybrid</text>' +
+'<text x="667" y="74" text-anchor="middle" font-size="9.5" fill="#222">Combination of</text>' +
+'<text x="667" y="90" text-anchor="middle" font-size="9.5" fill="#222">2 or more types</text>' +
+'<text x="667" y="118" text-anchor="middle" font-size="9.5" fill="#222">Supported in Java</text>' +
+'<text x="667" y="134" text-anchor="middle" font-size="9.5" fill="#222">only by mixing</text>' +
+'<text x="667" y="150" text-anchor="middle" font-size="9.5" fill="#222">Class + Interfaces</text>' +
+'<text x="667" y="186" text-anchor="middle" font-size="9" font-weight="bold" fill="#b36b00">Avoids Diamond</text>' +
+'</svg>' +
+'<figcaption>Figure 2.1: Five Types of Inheritance — Java supports Single, Multilevel &amp; Hierarchical directly via classes, and Multiple/Hybrid via Interfaces.</figcaption>' +
+'</figure>' +
+
+'<div class="note"><b>Why Java Disallows Multiple Class Inheritance:</b> To eliminate the <b>Diamond Problem</b>—if Class B and Class C both override a method from Class A, and Class D extends both B and C, calling that method causes ambiguity. Java solves this cleanly with <b>Interfaces</b>.</div>' +
+
+'<h2>2. Member Access Rules &amp; Usage of <code>this</code> and <code>super</code></h2>' +
+'<ul>' +
+'<li><b>Member Access Rules:</b> A subclass inherits all <code>public</code> and <code>protected</code> members (plus default/package-private members if in the same package), whereas <b><code>private</code> members of a superclass are NEVER directly accessible</b> in a subclass (must be accessed via public/protected getters/setters).</li>' +
+'<li><b><code>this</code> Keyword:</b> Reference variable pointing to the <b>current class object</b>—used to (1) resolve shadowing between instance variables and local parameters (<code>this.id = id;</code>), (2) invoke current class methods, or (3) chain constructors (<code>this(...)</code> as first statement).</li>' +
+'<li><b><code>super</code> Keyword:</b> Reference variable pointing to the <b>immediate parent class object</b>—used to (1) access a hidden parent variable (<code>super.x</code>), (2) invoke an overridden parent method (<code>super.display()</code>), or (3) call a parent constructor (<code>super(args)</code> as the very first statement of a subclass constructor).</li>' +
+'</ul>' +
+
+c('class Employee {\n' +
+  '    String role = "Staff";\n' +
+  '    Employee(String name) { System.out.println("1. Superclass Constructor: " + name); }\n' +
+  '    void showRole() { System.out.println("Parent Role: " + role); }\n' +
+  '}\n' +
+  'class Manager extends Employee {\n' +
+  '    String role = "Project Manager"; // shadows parent field\n' +
+  '    Manager(String name) {\n' +
+  '        super(name); // calls Employee(name) first\n' +
+  '    }\n' +
+  '    void showRole() {\n' +
+  '        super.showRole(); // calls Employee.showRole()\n' +
+  '        System.out.println("Child Role (this): " + this.role + " | Parent (super): " + super.role);\n' +
+  '    }\n' +
+  '}\n' +
+  'public class SuperDemo {\n' +
+  '    public static void main(String[] args) {\n' +
+  '        new Manager("Karthik").showRole();\n' +
+  '    }\n' +
+  '}',
+  '1. Superclass Constructor: Karthik\n' +
+  'Parent Role: Staff\n' +
+  'Child Role (this): Project Manager | Parent (super): Staff',
+  'Java Example: super() Constructor Chaining & Field Disambiguation') +
+
+pc(
+  ['<b>Code reusability &amp; extensibility:</b> Common attributes and logic live once in the superclass instead of being duplicated across subclasses.',
+   '<b>Enables runtime polymorphism:</b> Superclass references can hold any subclass object dynamically.'],
+  ['<b>Tight coupling:</b> Changes to a superclass\'s method signature or internal state can unexpectedly break fragile subclasses (Fragile Base Class problem).']
+)
+);
+
+/* TOPIC 2: POLYMORPHISM (OVERLOADING vs OVERRIDING), ABSTRACT CLASSES, DYNAMIC METHOD DISPATCH & FINAL */
+add('Unit II','2. Overloading, Overriding, Abstract Classes, Dynamic Dispatch & final',
+'<h2>1. Method Overloading vs. Method Overriding</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Feature</th><th>Method Overloading (Compile-Time Polymorphism)</th><th>Method Overriding (Runtime Polymorphism)</th></tr>' +
+'<tr><td><b>Where Defined</b></td><td>Within the <b>same class</b> (or subclass adding new signatures).</td><td>Across <b>Superclass and Subclass</b> (requires inheritance).</td></tr>' +
+'<tr><td><b>Method Signature</b></td><td><b>Same method name</b>, <b>different parameter list</b> (number, data type, or sequence of parameters).</td><td><b>Exact same method name, parameter list, and compatible return type</b> (covariant allowed).</td></tr>' +
+'<tr><td><b>Binding Time</b></td><td><b>Static / Early Binding</b> resolved by the compiler.</td><td><b>Dynamic / Late Binding</b> resolved by JVM at runtime.</td></tr>' +
+'<tr><td><b>Access &amp; Modifiers</b></td><td>Can overload <code>static</code>, <code>final</code>, or <code>private</code> methods.</td><td>Cannot override <code>final</code>, <code>static</code> (hidden instead), or <code>private</code> methods; cannot reduce visibility.</td></tr>' +
+'</table></div>' +
+
+'<h2>2. Abstract Classes &amp; Dynamic Method Dispatch</h2>' +
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="235" y="16" width="280" height="58" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2" stroke-dasharray="5,3"/>' +
+'<text x="375" y="39" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">&laquo;abstract&raquo; class Shape</text>' +
+'<text x="375" y="58" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#111">abstract double area();</text>' +
+'<line x1="210" y1="118" x2="325" y2="76" stroke="#2f8d46" stroke-width="2"/><polygon points="320,74 328,75 323,82" fill="#2f8d46"/>' +
+'<line x1="540" y1="118" x2="425" y2="76" stroke="#2f8d46" stroke-width="2"/><polygon points="427,82 422,75 430,74" fill="#2f8d46"/>' +
+'<rect x="75" y="118" width="250" height="68" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="200" y="140" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">class Circle extends Shape</text>' +
+'<text x="200" y="160" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">double area() { return 3.14*r*r; }</text>' +
+'<rect x="425" y="118" width="250" height="68" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="550" y="140" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">class Rect extends Shape</text>' +
+'<text x="550" y="160" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">double area() { return l*b; }</text>' +
+'</svg>' +
+'<figcaption>Figure 2.2: Abstract Class &amp; Dynamic Method Dispatch — A superclass reference <code>Shape s</code> resolves <code>s.area()</code> to the actual runtime object.</figcaption>' +
+'</figure>' +
+
+'<ul>' +
+'<li><b>Abstract Class (<code>abstract</code>):</b> A class declared with <code>abstract</code> that <b>cannot be instantiated directly</b> (<code>new Shape()</code> is a compile error). It can contain both <b>abstract methods</b> (no body, ending with <code>;</code>) and <b>concrete methods</b> (with full implementation), constructors, and fields. Any concrete subclass must override all inherited abstract methods.</li>' +
+'<li><b>Dynamic Method Dispatch (Runtime Polymorphism):</b> Mechanism where a call to an overridden method is resolved at <b>runtime</b> rather than compile time based on the <b>actual object type on the Heap</b> referred to by a superclass reference variable (<code>Shape s = new Circle(5); s.area();</code>).</li>' +
+'<li><b>Three Uses of the <code>final</code> Keyword:</b>' +
+'<ol>' +
+'<li><b><code>final</code> Variable:</b> Creates a constant whose value cannot be reassigned once initialized (<code>final double PI = 3.14159;</code>).</li>' +
+'<li><b><code>final</code> Method:</b> Prevents subclasses from overriding the method.</li>' +
+'<li><b><code>final</code> Class:</b> Prevents any class from extending/inheriting it (e.g., <code>java.lang.String</code>, <code>java.lang.Math</code>).</li>' +
+'</ol>' +
+'</li>' +
+'</ul>' +
+
+c('abstract class Shape {\n' +
+  '    abstract double area();\n' +
+  '}\n' +
+  'class Circle extends Shape {\n' +
+  '    double r; Circle(double r) { this.r = r; }\n' +
+  '    double area() { return Math.PI * r * r; }\n' +
+  '}\n' +
+  'class Rectangle extends Shape {\n' +
+  '    double l, b; Rectangle(double l, double b) { this.l = l; this.b = b; }\n' +
+  '    double area() { return l * b; }\n' +
+  '}\n' +
+  'public class DispatchDemo {\n' +
+  '    public static void main(String[] args) {\n' +
+  '        Shape s; // Superclass reference\n' +
+  '        s = new Circle(2.0);\n' +
+  '        System.out.printf("Circle Area    = %.2f%n", s.area());\n' +
+  '        s = new Rectangle(4.0, 5.0);\n' +
+  '        System.out.printf("Rectangle Area = %.2f%n", s.area());\n' +
+  '    }\n' +
+  '}',
+  'Circle Area    = 12.57\n' +
+  'Rectangle Area = 20.00',
+  'Java Example: Abstract Class & Dynamic Method Dispatch') +
+
+pc(
+  ['<b>Flexible plug-and-play architecture:</b> Dynamic method dispatch lets new subclasses be added without altering existing client code that uses superclass references.',
+   '<b>Security &amp; immutability via <code>final</code>:</b> Prevents critical core classes like <code>String</code> from being subclassed and altered maliciously.'],
+  ['<b>Single-inheritance restriction:</b> Because an abstract class is still a class, a subclass can extend only <b>one</b> abstract class.',
+   '<b>Slight virtual-table lookup overhead:</b> Dynamic dispatch resolves method addresses via vtable lookup at runtime rather than direct static calls.']
+)
+);
+
+/* TOPIC 3: PACKAGES & INTERFACES */
+add('Unit II','3. Packages (Access Protection & Importing) & Interfaces',
+'<h2>1. Java Packages: Definition, Access Protection &amp; Importing</h2>' +
+'<p>A <b>Package</b> is a hierarchical namespace (mapping directly to OS directory folders) that groups related classes, interfaces, and sub-packages—preventing class name collisions (e.g., <code>java.util.Date</code> vs. <code>java.sql.Date</code>) and enforcing access control.</p>' +
+'<ul>' +
+'<li><b>Creating a Package:</b> Place <code>package mypack.utils;</code> as the <b>very first statement</b> in the <code>.java</code> file and compile with <code>javac -d . MyClass.java</code>.</li>' +
+'<li><b>Importing Packages (3 Ways):</b> (1) <code>import java.util.Scanner;</code> (specific class — recommended), (2) <code>import java.util.*;</code> (all classes in package, not sub-packages), or (3) Fully qualified name without import (<code>java.util.ArrayList list = new java.util.ArrayList();</code>). Note: <code>java.lang.*</code> is imported automatically.</li>' +
+'</ul>' +
+
+'<div class="tw"><table>' +
+'<tr><th>Access Location</th><th><code>private</code></th><th>Default (Package-Private)</th><th><code>protected</code></th><th><code>public</code></th></tr>' +
+'<tr><td><b>Same Class</b></td><td>&#10004; Yes</td><td>&#10004; Yes</td><td>&#10004; Yes</td><td>&#10004; Yes</td></tr>' +
+'<tr><td><b>Same Package (Non-Subclass)</b></td><td>&#10008; No</td><td>&#10004; Yes</td><td>&#10004; Yes</td><td>&#10004; Yes</td></tr>' +
+'<tr><td><b>Same Package (Subclass)</b></td><td>&#10008; No</td><td>&#10004; Yes</td><td>&#10004; Yes</td><td>&#10004; Yes</td></tr>' +
+'<tr><td><b>Different Package (Subclass)</b></td><td>&#10008; No</td><td>&#10008; No</td><td>&#10004; Yes (via inheritance)</td><td>&#10004; Yes</td></tr>' +
+'<tr><td><b>Different Package (Non-Subclass)</b></td><td>&#10008; No</td><td>&#10008; No</td><td>&#10008; No</td><td>&#10004; Yes</td></tr>' +
+'</table></div>' +
+
+'<h2>2. Interfaces: Definition, Implementation &amp; Extending Interfaces</h2>' +
+'<p>An <b>Interface</b> is a 100% abstract behavioral contract (<code>interface Payable { ... }</code>) specifying <i>what</i> a class must do without dictating <i>how</i> it does it:</p>' +
+'<ul>' +
+'<li><b>Implicit Modifiers:</b> All variables declared in an interface are implicitly <b><code>public static final</code></b> (constants), and all abstract methods are implicitly <b><code>public abstract</code></b>. Since Java 8+, interfaces can also hold <code>default</code> and <code>static</code> methods (and <code>private</code> helper methods in Java 9+).</li>' +
+'<li><b>Implementing Multiple Interfaces:</b> A class uses <code>implements</code> and can implement multiple comma-separated interfaces simultaneously (<code>class SmartWatch extends Device implements GPS, HeartMonitor</code>), achieving full <b>Multiple Inheritance</b>.</li>' +
+'<li><b>Extending Interfaces:</b> One interface inherits from another interface using <b><code>extends</code></b> (not <code>implements</code>): <code>interface AdvancedPrinter extends Printer, Scanner</code>.</li>' +
+'</ul>' +
+
+c('interface Printable { void print(); }\n' +
+  'interface Scannable extends Printable { void scan(); } // Interface extending interface\n\n' +
+  'class LaserMFP implements Scannable {\n' +
+  '    public void print() { System.out.println("Printing 1200 DPI laser document..."); }\n' +
+  '    public void scan()  { System.out.println("Scanning PDF to network folder..."); }\n' +
+  '}\n' +
+  'public class InterfaceDemo {\n' +
+  '    public static void main(String[] args) {\n' +
+  '        Scannable device = new LaserMFP();\n' +
+  '        device.print();\n' +
+  '        device.scan();\n' +
+  '    }\n' +
+  '}',
+  'Printing 1200 DPI laser document...\n' +
+  'Scanning PDF to network folder...',
+  'Java Example: Extending & Implementing Interfaces') +
+
+pc(
+  ['<b>Packages:</b> Modularize giant enterprise codebases cleanly, prevent naming clashes, and enforce four-tier encapsulation.',
+   '<b>Interfaces:</b> Enable multiple inheritance of type, loose coupling, and dependency injection across unrelated class hierarchies.'],
+  ['<b>Interfaces:</b> Cannot hold mutable instance fields or constructors, and adding a new abstract method to a published interface breaks all implementing classes unless marked <code>default</code>.']
+)
+);
+
+/* TOPIC 4: EXCEPTION HANDLING — TRY, CATCH, THROW, THROWS, FINALLY & CUSTOM EXCEPTIONS */
+add('Unit II','4. Exception Handling: try, catch, throw, throws, finally & Custom Exceptions',
+'<h2>1. What is an Exception &amp; Exception Hierarchy?</h2>' +
+'<p>An <b>Exception</b> is an abnormal runtime event (such as dividing by zero, accessing a <code>null</code> reference, or opening a missing file) that disrupts the normal sequential flow of a program. Java\'s <b>Exception Handling</b> catches and recovers from runtime errors gracefully instead of crashing the JVM.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 220" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="285" y="12" width="180" height="32" rx="6" fill="#1f6b33"/>' +
+'<text x="375" y="33" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">java.lang.Throwable</text>' +
+'<line x1="375" y1="44" x2="375" y2="60" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="185" y1="60" x2="565" y2="60" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="185" y1="60" x2="185" y2="76" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="565" y1="60" x2="565" y2="76" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="30" y="76" width="310" height="130" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="185" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. Exception (Recoverable)</text>' +
+'<text x="185" y="120" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Checked (Compile-Time):</b> IOException,</text>' +
+'<text x="185" y="135" text-anchor="middle" font-size="10" fill="#111">  SQLException, ClassNotFoundException</text>' +
+'<text x="185" y="156" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Unchecked (RuntimeException):</b></text>' +
+'<text x="185" y="171" text-anchor="middle" font-size="10" fill="#111">  ArithmeticException, NullPointerException,</text>' +
+'<text x="185" y="186" text-anchor="middle" font-size="10" fill="#111">  ArrayIndexOutOfBoundsException</text>' +
+'<rect x="410" y="76" width="310" height="130" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="565" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">2. Error (Fatal JVM Failure)</text>' +
+'<text x="565" y="122" text-anchor="middle" font-size="10" fill="#111">Severe system-level failures beyond</text>' +
+'<text x="565" y="138" text-anchor="middle" font-size="10" fill="#111">application recovery:</text>' +
+'<text x="565" y="162" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">&bull; OutOfMemoryError</text>' +
+'<text x="565" y="180" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">&bull; StackOverflowError</text>' +
+'</svg>' +
+'<figcaption>Figure 2.3: Java Throwable Hierarchy distinguishing Checked Exceptions, Unchecked RuntimeExceptions, and Fatal JVM Errors.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Five Exception Keywords &amp; Custom User-Defined Exceptions</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Keyword</th><th>Role &amp; Syntax Rules</th></tr>' +
+'<tr><td><b><code>try</code></b></td><td>Encloses risky statements that might throw an exception; must be followed by at least one <code>catch</code> or <code>finally</code> block.</td></tr>' +
+'<tr><td><b><code>catch</code></b></td><td>Handles a specific exception type. Multiple <code>catch</code> blocks must order <b>subclass exceptions before superclass exceptions</b> (e.g., <code>ArithmeticException</code> before <code>Exception</code>).</td></tr>' +
+'<tr><td><b><code>finally</code></b></td><td>Cleanup block that <b>ALWAYS executes</b> (whether an exception occurred, was caught, or a <code>return</code> executed)—ideal for closing files, sockets, and DB connections.</td></tr>' +
+'<tr><td><b><code>throw</code></b></td><td>Used <b>inside a method body</b> to explicitly throw a single exception object (<code>throw new InsufficientFundsException("Low balance");</code>).</td></tr>' +
+'<tr><td><b><code>throws</code></b></td><td>Used in a <b>method signature</b> to declare comma-separated checked exceptions that the method delegates to its caller (<code>void read() throws IOException</code>).</td></tr>' +
+'</table></div>' +
+
+'<p><b>Creating Own Exception Class:</b> Extend <code>Exception</code> (for a checked custom exception) or <code>RuntimeException</code> (for unchecked) and pass the error message to <code>super(message)</code>:</p>' +
+
+c('class InvalidAgeException extends Exception { // Custom Checked Exception\n' +
+  '    InvalidAgeException(String msg) { super(msg); }\n' +
+  '}\n' +
+  'public class CustomExceptionDemo {\n' +
+  '    static void verifyVoter(int age) throws InvalidAgeException {\n' +
+  '        if (age < 18) throw new InvalidAgeException("Age " + age + " is below 18!");\n' +
+  '        System.out.println("Eligible to vote.");\n' +
+  '    }\n' +
+  '    public static void main(String[] args) {\n' +
+  '        try {\n' +
+  '            verifyVoter(15);\n' +
+  '        } catch (InvalidAgeException e) {\n' +
+  '            System.out.println("Caught Custom Exception: " + e.getMessage());\n' +
+  '        } finally {\n' +
+  '            System.out.println("Finally Block: Verification process closed.");\n' +
+  '        }\n' +
+  '    }\n' +
+  '}',
+  'Caught Custom Exception: Age 15 is below 18!\n' +
+  'Finally Block: Verification process closed.',
+  'Java Example: Custom Exception, throw, throws, try-catch-finally') +
+
+pc(
+  ['<b>Separates error-handling logic from normal business code:</b> Eliminates messy nested <code>if (errorCode == -1)</code> checks.',
+   '<b>Guaranteed resource cleanup:</b> <code>finally</code> (and Java 7+ <code>try-with-resources</code>) prevents memory and file-handle leaks.'],
+  ['<b>Stack-trace construction cost:</b> Creating an exception captures the entire call stack, so exceptions must never be used for routine loop/control flow.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit II (Inheritance, Packages & Exceptions)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Java Examples, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Java Programming Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

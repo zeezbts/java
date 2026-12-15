@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Programming: Unit IV (AWT Controls & Event Handling) In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:305px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Java Programming &mdash; Unit IV (AWT &amp; Events)</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Java Code Example & Output')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Execution &amp; GUI Behavior</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: AWT CLASS HIERARCHY & USER INTERFACE COMPONENTS */
+add('Unit IV','1. AWT Class Hierarchy & UI Components (Labels, Buttons, Text, Checkboxes, Choice, List, Menus)',
+'<h2>1. Abstract Window Toolkit (AWT) &amp; Class Hierarchy</h2>' +
+'<p>Java\'s <b>Abstract Window Toolkit (<code>java.awt</code>)</b> is the original platform-dependent GUI library. Every AWT control is a <b>heavyweight component</b> backed by a native OS peer (Windows Win32 control, macOS Cocoa widget, or X11 motif widget).</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 250" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="295" y="10" width="160" height="30" rx="6" fill="#1f6b33"/>' +
+'<text x="375" y="30" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fff">java.lang.Object</text>' +
+'<line x1="375" y1="40" x2="375" y2="54" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="275" y="54" width="200" height="30" rx="6" fill="#2f8d46"/>' +
+'<text x="375" y="74" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fff">java.awt.Component</text>' +
+'<line x1="375" y1="84" x2="375" y2="98" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="185" y1="98" x2="565" y2="98" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="185" y1="98" x2="185" y2="112" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="565" y1="98" x2="565" y2="112" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="20" y="112" width="330" height="126" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="185" y="132" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">Atomic UI Controls (Subclasses of Component)</text>' +
+'<text x="185" y="154" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Label</b>, <b>Button</b>, <b>Checkbox</b> (+ <b>CheckboxGroup</b>)</text>' +
+'<text x="185" y="172" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Choice</b> (Dropdown) &amp; <b>List</b> (Multi-select Box)</text>' +
+'<text x="185" y="190" text-anchor="middle" font-size="10" fill="#111">&bull; <b>TextComponent</b> &rarr; <b>TextField</b> &amp; <b>TextArea</b></text>' +
+'<text x="185" y="208" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Scrollbar</b> &amp; <b>Canvas</b> (Custom Drawing)</text>' +
+'<rect x="395" y="112" width="335" height="126" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="562" y="132" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b36b00">java.awt.Container (Holds Components)</text>' +
+'<text x="562" y="156" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Panel</b> &rarr; <b>Applet</b> (Embedded borderless container)</text>' +
+'<text x="562" y="176" text-anchor="middle" font-size="10" fill="#111">&bull; <b>ScrollPane</b> (Container with automatic scrollbars)</text>' +
+'<text x="562" y="196" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Window</b> &rarr; <b>Frame</b> (Title bar + MenuBar) &amp; <b>Dialog</b></text>' +
+'<text x="562" y="218" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">Note: MenuBar/Menu/MenuItem extend MenuComponent</text>' +
+'</svg>' +
+'<figcaption>Figure 4.1: Complete java.awt Class Hierarchy separating Atomic Controls from Containers.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Core AWT User Interface Components Reference</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Component</th><th>Purpose &amp; Key Constructors / Methods</th></tr>' +
+'<tr><td><b>Label</b></td><td>Displays read-only single-line text: <code>new Label("Username:", Label.RIGHT)</code>; <code>setText()</code>, <code>getText()</code>.</td></tr>' +
+'<tr><td><b>Button</b></td><td>Push button triggering an action when clicked: <code>new Button("Submit")</code>; <code>setLabel()</code>, <code>getActionCommand()</code>.</td></tr>' +
+'<tr><td><b>TextField &amp; TextArea</b></td><td>Subclasses of <code>TextComponent</code>. <code>TextField(20)</code> is single-line (supports <code>setEchoChar(\'*\')</code> for passwords); <code>TextArea(5, 30)</code> is multi-line with scrollbars.</td></tr>' +
+'<tr><td><b>Checkbox &amp; CheckboxGroup</b></td><td>Standalone <code>Checkbox("Java", true)</code> toggles ON/OFF independently. Passing a shared <code>CheckboxGroup cbg</code> converts checkboxes into mutually exclusive <b>Radio Buttons</b>.</td></tr>' +
+'<tr><td><b>Choice &amp; List</b></td><td><code>Choice</code> is a compact pop-up dropdown (single selection via <code>add("MCA")</code>); <code>List(4, true)</code> displays multiple visible rows and supports multi-selection.</td></tr>' +
+'<tr><td><b>Panel &amp; ScrollPane</b></td><td><code>Panel</code> groups sub-controls with its own layout manager; <code>ScrollPane</code> wraps a single oversized child component with automatic scrollbars.</td></tr>' +
+'<tr><td><b>Scrollbar</b></td><td>Horizontal or vertical slider: <code>new Scrollbar(Scrollbar.HORIZONTAL, 0, 10, 0, 100)</code> (orientation, initial, thumb size, min, max).</td></tr>' +
+'<tr><td><b>MenuBar, Menu &amp; MenuItem</b></td><td>Attached only to a <code>Frame</code> via <code>frame.setMenuBar(mb)</code>. Supports <code>CheckboxMenuItem</code> and nested sub-menus.</td></tr>' +
+'</table></div>' +
+
+pc(
+  ['<b>Native OS look and speed:</b> Uses underlying OS GUI peers, making simple AWT windows lightweight in Java heap memory and responsive on legacy hardware.'],
+  ['<b>Platform inconsistency ("Write Once, Debug Everywhere"):</b> Buttons, fonts, and list heights look and behave differently across Windows, Linux, and macOS, and AWT lacks rich widgets like tables or trees.']
+)
+);
+
+/* TOPIC 2: FRAME CLASS, COLOR, FONTS & LAYOUT MANAGERS */
+add('Unit IV','2. Working with Frame Class, Color, Fonts & Layout Managers',
+'<h2>1. Working with the <code>Frame</code> Class, <code>Color</code> &amp; <code>Font</code></h2>' +
+'<ul>' +
+'<li><b>Creating a Top-Level Window (<code>Frame</code>):</b> Either instantiate <code>Frame f = new Frame("Title");</code> or extend <code>Frame</code>. Always call <code>f.setSize(450, 300)</code> and <code>f.setVisible(true)</code> (frames are invisible by default).</li>' +
+'<li><b><code>java.awt.Color</code>:</b> Defined via predefined constants (<code>Color.RED</code>, <code>Color.BLUE</code>) or RGB values <code>new Color(47, 141, 70)</code>. Applied via <code>setBackground(c)</code> and <code>setForeground(c)</code>.</li>' +
+'<li><b><code>java.awt.Font</code>:</b> Configured via <code>new Font("Verdana", Font.BOLD | Font.ITALIC, 16)</code> and applied with <code>comp.setFont(font)</code>.</li>' +
+'</ul>' +
+
+'<h2>2. AWT Layout Managers</h2>' +
+'<p>Instead of fragile hardcoded pixel coordinates, AWT delegates component positioning and resizing to <b>Layout Managers</b> via <code>container.setLayout(manager)</code>:</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 185" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="14" y="16" width="172" height="154" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="100" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">1. FlowLayout</text>' +
+'<rect x="28" y="52" width="42" height="24" rx="3" fill="#2f8d46"/><text x="49" y="68" text-anchor="middle" font-size="9" fill="#fff">B1</text>' +
+'<rect x="78" y="52" width="42" height="24" rx="3" fill="#2f8d46"/><text x="99" y="68" text-anchor="middle" font-size="9" fill="#fff">B2</text>' +
+'<rect x="128" y="52" width="42" height="24" rx="3" fill="#2f8d46"/><text x="149" y="68" text-anchor="middle" font-size="9" fill="#fff">B3</text>' +
+'<rect x="52" y="84" width="42" height="24" rx="3" fill="#2f8d46"/><text x="73" y="100" text-anchor="middle" font-size="9" fill="#fff">B4</text>' +
+'<rect x="102" y="84" width="42" height="24" rx="3" fill="#2f8d46"/><text x="123" y="100" text-anchor="middle" font-size="9" fill="#fff">B5</text>' +
+'<text x="100" y="132" text-anchor="middle" font-size="9.5" fill="#222">Left-to-right row wrap</text>' +
+'<text x="100" y="150" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">Default for Panel</text>' +
+
+'<rect x="198" y="16" width="172" height="154" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="284" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#b36b00">2. BorderLayout</text>' +
+'<rect x="214" y="48" width="140" height="18" rx="2" fill="#d9822b"/><text x="284" y="61" text-anchor="middle" font-size="8.5" fill="#fff">NORTH</text>' +
+'<rect x="214" y="68" width="32" height="36" rx="2" fill="#e0a145"/><text x="230" y="89" text-anchor="middle" font-size="8" fill="#fff">W</text>' +
+'<rect x="248" y="68" width="72" height="36" rx="2" fill="#b36b00"/><text x="284" y="89" text-anchor="middle" font-size="8.5" fill="#fff">CENTER</text>' +
+'<rect x="322" y="68" width="32" height="36" rx="2" fill="#e0a145"/><text x="338" y="89" text-anchor="middle" font-size="8" fill="#fff">E</text>' +
+'<rect x="214" y="106" width="140" height="18" rx="2" fill="#d9822b"/><text x="284" y="119" text-anchor="middle" font-size="8.5" fill="#fff">SOUTH</text>' +
+'<text x="284" y="142" text-anchor="middle" font-size="9.5" fill="#222">5 Compass Regions</text>' +
+'<text x="284" y="158" text-anchor="middle" font-size="9" font-weight="bold" fill="#b36b00">Default for Frame</text>' +
+
+'<rect x="382" y="16" width="172" height="154" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="468" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">3. GridLayout (2&times;3)</text>' +
+'<rect x="402" y="52" width="40" height="28" rx="2" fill="#2f8d46"/><text x="422" y="70" text-anchor="middle" font-size="9" fill="#fff">1</text>' +
+'<rect x="448" y="52" width="40" height="28" rx="2" fill="#2f8d46"/><text x="468" y="70" text-anchor="middle" font-size="9" fill="#fff">2</text>' +
+'<rect x="494" y="52" width="40" height="28" rx="2" fill="#2f8d46"/><text x="514" y="70" text-anchor="middle" font-size="9" fill="#fff">3</text>' +
+'<rect x="402" y="86" width="40" height="28" rx="2" fill="#2f8d46"/><text x="422" y="104" text-anchor="middle" font-size="9" fill="#fff">4</text>' +
+'<rect x="448" y="86" width="40" height="28" rx="2" fill="#2f8d46"/><text x="468" y="104" text-anchor="middle" font-size="9" fill="#fff">5</text>' +
+'<rect x="494" y="86" width="40" height="28" rx="2" fill="#2f8d46"/><text x="514" y="104" text-anchor="middle" font-size="9" fill="#fff">6</text>' +
+'<text x="468" y="134" text-anchor="middle" font-size="9.5" fill="#222">Equal-sized cells</text>' +
+'<text x="468" y="150" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">Calculators / Forms</text>' +
+
+'<rect x="566" y="16" width="170" height="154" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="651" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">4. Card &amp; GridBag</text>' +
+'<text x="651" y="66" text-anchor="middle" font-size="9.5" fill="#222">&bull; <b>CardLayout:</b> Flips</text>' +
+'<text x="651" y="82" text-anchor="middle" font-size="9.5" fill="#222">  stacked screens like</text>' +
+'<text x="651" y="98" text-anchor="middle" font-size="9.5" fill="#222">  wizard tabs</text>' +
+'<text x="651" y="122" text-anchor="middle" font-size="9.5" fill="#222">&bull; <b>GridBagLayout:</b></text>' +
+'<text x="651" y="138" text-anchor="middle" font-size="9.5" fill="#222">  Flexible multi-row/</text>' +
+'<text x="651" y="154" text-anchor="middle" font-size="9.5" fill="#222">  col spanning grid</text>' +
+'</svg>' +
+'<figcaption>Figure 4.2: Core AWT Layout Managers — FlowLayout, BorderLayout, GridLayout, CardLayout, and GridBagLayout.</figcaption>' +
+'</figure>' +
+
+pc(
+  ['<b>Automatic responsive resizing:</b> Layout managers recalculate component bounds dynamically when the user resizes the window or switches screen DPI.'],
+  ['<b>Complex alignment learning curve:</b> Achieving pixel-exact custom forms with <code>GridBagLayout</code> requires verbose <code>GridBagConstraints</code> setup.']
+)
+);
+
+/* TOPIC 3: EVENT DELEGATION MODEL, MOUSE/KEY EVENTS, ADAPTER & INNER CLASSES */
+add('Unit IV','3. Event Delegation Model (EDM), Mouse & Keyboard Events, Adapter & Inner Classes',
+'<h2>1. The Java Event Delegation Model (EDM)</h2>' +
+'<p>Introduced in JDK 1.1 inside <code>java.awt.event</code>, the <b>Event Delegation Model (EDM)</b> cleanly separates GUI presentation from application logic using three participants:</p>' +
+'<ol>' +
+'<li><b>Event Object (<code>EventObject</code>):</b> Encapsulates state details of what happened (e.g., <code>ActionEvent</code>, <code>MouseEvent</code>, <code>KeyEvent</code>, <code>WindowEvent</code>, <code>ItemEvent</code>).</li>' +
+'<li><b>Event Source:</b> The GUI component that generates the event (e.g., <code>Button</code>, <code>TextField</code>, <code>Frame</code>).</li>' +
+'<li><b>Event Listener:</b> Any object implementing a listener interface (<code>ActionListener</code>, <code>MouseListener</code>, <code>KeyListener</code>) that registers with the source via <code>source.addTypeListener(listener)</code>.</li>' +
+'</ol>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 165" xmlns="http://www.w3.org/2000/svg">' +
+'<defs><marker id="arr4" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2f8d46"/></marker></defs>' +
+'<rect x="20" y="34" width="185" height="90" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="112" y="60" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">1. Event Source</text>' +
+'<text x="112" y="80" text-anchor="middle" font-size="9.5" fill="#222">Button / Frame / TextField</text>' +
+'<text x="112" y="98" text-anchor="middle" font-size="9" font-family="Consolas,monospace" fill="#1f6b33">addActionListener(l)</text>' +
+'<line x1="205" y1="78" x2="275" y2="78" stroke="#2f8d46" stroke-width="2.2" marker-end="url(#arr4)"/>' +
+'<text x="240" y="68" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">Fires</text>' +
+'<rect x="280" y="34" width="185" height="90" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="372" y="60" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b36b00">2. Event Object</text>' +
+'<text x="372" y="80" text-anchor="middle" font-size="9.5" fill="#222">ActionEvent / MouseEvent</text>' +
+'<text x="372" y="98" text-anchor="middle" font-size="9" font-family="Consolas,monospace" fill="#b36b00">getSource(), getX(), getKeyChar()</text>' +
+'<line x1="465" y1="78" x2="535" y2="78" stroke="#2f8d46" stroke-width="2.2" marker-end="url(#arr4)"/>' +
+'<text x="500" y="68" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">Invokes</text>' +
+'<rect x="540" y="34" width="190" height="90" rx="8" fill="#e8f5ec" stroke="#1f6b33" stroke-width="2"/>' +
+'<text x="635" y="60" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">3. Event Listener</text>' +
+'<text x="635" y="80" text-anchor="middle" font-size="9.5" fill="#222">Implements Listener Interface</text>' +
+'<text x="635" y="98" text-anchor="middle" font-size="9" font-family="Consolas,monospace" fill="#1f6b33">actionPerformed(e)</text>' +
+'</svg>' +
+'<figcaption>Figure 4.3: Event Delegation Model (EDM) — Source notifies only registered Listener objects.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Handling Mouse &amp; Keyboard Events, Adapter Classes &amp; Inner Classes</h2>' +
+'<ul>' +
+'<li><b>Mouse Events:</b> <code>MouseListener</code> handles 5 discrete methods (<code>mouseClicked</code>, <code>mousePressed</code>, <code>mouseReleased</code>, <code>mouseEntered</code>, <code>mouseExited</code>); <code>MouseMotionListener</code> handles continuous movement (<code>mouseMoved</code>, <code>mouseDragged</code>).</li>' +
+'<li><b>Keyboard Events:</b> <code>KeyListener</code> handles <code>keyPressed</code>, <code>keyReleased</code>, and <code>keyTyped</code> (using <code>e.getKeyChar()</code> and <code>e.getKeyCode()</code>).</li>' +
+'<li><b>Adapter Classes:</b> Implementing <code>WindowListener</code> (7 methods) or <code>MouseListener</code> (5 methods) forces you to write empty stubs for unused methods. Extending an <b>Adapter Class</b> (<code>WindowAdapter</code>, <code>MouseAdapter</code>, <code>KeyAdapter</code>) lets you override <b>only the single method you need</b>.</li>' +
+'<li><b>Inner Classes &amp; Anonymous Inner Classes:</b> Defining a listener as an inner class inside the <code>Frame</code> gives direct access to all private GUI components (like <code>TextField</code> and <code>Label</code>) without passing references around.</li>' +
+'</ul>' +
+
+c('import java.awt.*;\nimport java.awt.event.*;\n\npublic class LoginAWT extends Frame {\n    TextField user = new TextField(15);\n    Label status = new Label("Ready");\n\n    public LoginAWT() {\n        super("AWT Event Demo");\n        setLayout(new FlowLayout());\n        Button btn = new Button("Greet");\n        add(new Label("Name:")); add(user); add(btn); add(status);\n\n        // Anonymous Inner Class for ActionListener\n        btn.addActionListener(new ActionListener() {\n            public void actionPerformed(ActionEvent e) {\n                status.setText("Hello, " + user.getText() + "!");\n            }\n        });\n\n        // WindowAdapter avoids implementing all 7 WindowListener methods\n        addWindowListener(new WindowAdapter() {\n            public void windowClosing(WindowEvent e) { dispose(); System.exit(0); }\n        });\n        setSize(340, 140); setVisible(true);\n    }\n    public static void main(String[] args) { new LoginAWT(); }\n}',
+  '<code>Clicking [Greet] fires ActionEvent &rarr; Anonymous Inner Class reads user.getText() &rarr; updates status Label.<br>Clicking [X] fires WindowEvent &rarr; WindowAdapter.windowClosing() cleanly exits JVM.</code>',
+  'Complete AWT Frame + Inner Class + WindowAdapter Example') +
+
+pc(
+  ['<b>Clean decoupling &amp; high performance:</b> Events are dispatched only to registered listeners instead of propagating up a slow component tree, and Adapter/Inner classes keep event handlers concise.'],
+  ['<b>Single-inheritance limit with Adapters:</b> Because Java supports single class inheritance, a class that already extends <code>Frame</code> cannot directly extend <code>MouseAdapter</code>—it must use an inner class instead.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit IV (AWT &amp; Events)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Code Examples, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Java Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

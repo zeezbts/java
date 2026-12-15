@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Programming: Unit V (Java Swing) In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Java Programming &mdash; Unit V (Java Swing)</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Java Swing Code & Rendered Output')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Execution Result &amp; Interactive GUI Preview</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: INTRODUCTION TO SWING & HIERARCHY OF SWING COMPONENTS */
+add('Unit V','1. Introduction to Swing & Hierarchy of Swing Components',
+'<h2>1. What is Java Swing?</h2>' +
+'<p><b>Java Swing</b> (defined in the <code>javax.swing</code> package) is a rich, platform-independent GUI widget toolkit built on top of AWT (Abstract Window Toolkit) as part of the <b>Java Foundation Classes (JFC)</b>. Unlike AWT components that rely on native operating system peer widgets (<i>heavyweight</i>), almost all Swing components are written in pure Java and rendered directly onto a blank canvas using Java 2D (<i>lightweight</i>).</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="295" y="10" width="170" height="30" rx="6" fill="#2b2b2b"/>' +
+'<text x="380" y="29" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">java.lang.Object</text>' +
+'<line x1="380" y1="40" x2="380" y2="56" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="295" y="56" width="170" height="30" rx="6" fill="#1f6b33"/>' +
+'<text x="380" y="75" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">java.awt.Component</text>' +
+'<line x1="380" y1="86" x2="380" y2="102" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="295" y="102" width="170" height="30" rx="6" fill="#2f8d46"/>' +
+'<text x="380" y="121" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">java.awt.Container</text>' +
+'<line x1="380" y1="132" x2="380" y2="148" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="160" y1="148" x2="600" y2="148" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="160" y1="148" x2="160" y2="164" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="600" y1="148" x2="600" y2="164" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="30" y="164" width="260" height="92" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="160" y="184" text-anchor="middle" font-size="11" font-weight="bold" fill="#b36b00">java.awt.Window (Heavyweight)</text>' +
+'<text x="160" y="204" text-anchor="middle" font-size="9.5" fill="#222">&bull; <b>JFrame</b> (extends Frame)</text>' +
+'<text x="160" y="220" text-anchor="middle" font-size="9.5" fill="#222">&bull; <b>JDialog</b> (extends Dialog)</text>' +
+'<text x="160" y="236" text-anchor="middle" font-size="9.5" fill="#222">&bull; <b>JWindow</b> (extends Window)</text>' +
+'<rect x="360" y="164" width="370" height="92" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="545" y="184" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">javax.swing.JComponent (Lightweight)</text>' +
+'<text x="545" y="204" text-anchor="middle" font-size="9.5" fill="#222">Containers: <b>JPanel</b>, <b>JScrollPane</b>, JTabbedPane</text>' +
+'<text x="545" y="220" text-anchor="middle" font-size="9.5" fill="#222">Controls: <b>JButton</b>, <b>JToggleButton</b>, <b>JCheckBox</b>, <b>JRadioButton</b></text>' +
+'<text x="545" y="236" text-anchor="middle" font-size="9.5" fill="#222">Text &amp; Lists: <b>JLabel</b>, <b>JTextField</b>, <b>JTextArea</b>, <b>JList</b>, <b>JComboBox</b></text>' +
+'</svg>' +
+'<figcaption>Figure 5.1: Hierarchy of Java Swing Components showing Heavyweight Top-Level Windows vs. Lightweight JComponent Subclasses.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Core Features of Swing (AWT vs. Swing)</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Feature</th><th>AWT (<code>java.awt</code>)</th><th>Java Swing (<code>javax.swing</code>)</th></tr>' +
+'<tr><td><b>Component Weight</b></td><td><b>Heavyweight:</b> Every widget creates an OS native peer window.</td><td><b>Lightweight:</b> Rendered purely in Java (except top-level <code>JFrame</code>, <code>JDialog</code>, <code>JWindow</code>).</td></tr>' +
+'<tr><td><b>Look &amp; Feel (PLAF)</b></td><td>Fixed to the host OS appearance (looks different on Windows vs. macOS).</td><td><b>Pluggable Look and Feel:</b> Switch dynamically between Metal, Nimbus, Windows, or Motif themes.</td></tr>' +
+'<tr><td><b>Architecture</b></td><td>Tightly coupled view and data model.</td><td><b>Separable Model-View-Controller (MVC)</b> architecture (e.g., <code>ListModel</code>, <code>ButtonModel</code>).</td></tr>' +
+'<tr><td><b>Richness of Controls</b></td><td>Basic controls only; no icons on buttons, no tables or trees.</td><td>Supports HTML text, icons, tooltips, borders, trees (<code>JTree</code>), and tables (<code>JTable</code>).</td></tr>' +
+'</table></div>' +
+
+pc(
+  ['<b>Consistent cross-platform UI:</b> Lightweight components look and behave identically on Windows, Linux, and macOS.',
+   '<b>Rich styling &amp; MVC separation:</b> Supports icons, borders, tooltips, keyboard mnemonics, and clean separation of data models from UI rendering.'],
+  ['<b>Higher memory &amp; CPU overhead:</b> Pure-Java rendering uses more heap memory and graphics cycles than native AWT peers.',
+   '<b>Single-threaded EDT rule:</b> All UI updates must run safely on the Event Dispatch Thread (<code>SwingUtilities.invokeLater</code>) to prevent visual glitches.']
+)
+);
+
+/* TOPIC 2: CONTAINERS — TOP-LEVEL CONTAINERS & JPANEL */
+add('Unit V','2. Containers: Top-Level Containers (JFrame, JWindow, JDialog) & JPanel',
+'<h2>1. Swing Containment Hierarchy &amp; Root Pane Architecture</h2>' +
+'<p>Every Swing GUI requires at least one <b>Top-Level Container</b> to serve as the root window on the OS screen. Each top-level container delegates child management to an internal <code>JRootPane</code> consisting of a <b>Glass Pane</b>, <b>Layered Pane</b>, optional <b>Menu Bar</b>, and a <b>Content Pane</b> where visible widgets are added.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="14" y="18" width="172" height="180" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="100" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">JFrame</text>' +
+'<text x="100" y="64" text-anchor="middle" font-size="9.5" fill="#222">&bull; Main app window</text>' +
+'<text x="100" y="80" text-anchor="middle" font-size="9.5" fill="#222">&bull; Title bar + border</text>' +
+'<text x="100" y="96" text-anchor="middle" font-size="9.5" fill="#222">&bull; Minimize, Maximize,</text>' +
+'<text x="100" y="110" text-anchor="middle" font-size="9.5" fill="#222">  Close buttons</text>' +
+'<text x="100" y="155" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">Top-Level Heavyweight</text>' +
+
+'<rect x="198" y="18" width="172" height="180" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="284" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b36b00">JWindow</text>' +
+'<text x="284" y="64" text-anchor="middle" font-size="9.5" fill="#222">&bull; Borderless window</text>' +
+'<text x="284" y="80" text-anchor="middle" font-size="9.5" fill="#222">&bull; NO title bar or</text>' +
+'<text x="284" y="96" text-anchor="middle" font-size="9.5" fill="#222">  window controls</text>' +
+'<text x="284" y="112" text-anchor="middle" font-size="9.5" fill="#222">&bull; Used for Splash Screens</text>' +
+'<text x="284" y="155" text-anchor="middle" font-size="9" font-weight="bold" fill="#b36b00">Top-Level Heavyweight</text>' +
+
+'<rect x="382" y="18" width="172" height="180" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="468" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c0392b">JDialog</text>' +
+'<text x="468" y="64" text-anchor="middle" font-size="9.5" fill="#222">&bull; Secondary popup</text>' +
+'<text x="468" y="80" text-anchor="middle" font-size="9.5" fill="#222">&bull; Owned by a JFrame</text>' +
+'<text x="468" y="96" text-anchor="middle" font-size="9.5" fill="#222">&bull; Modal or Modeless</text>' +
+'<text x="468" y="112" text-anchor="middle" font-size="9.5" fill="#222">&bull; Close button only</text>' +
+'<text x="468" y="155" text-anchor="middle" font-size="9" font-weight="bold" fill="#c0392b">Top-Level Heavyweight</text>' +
+
+'<rect x="566" y="18" width="170" height="180" rx="8" fill="#e8f5ec" stroke="#1f6b33" stroke-width="2"/>' +
+'<text x="651" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">JPanel</text>' +
+'<text x="651" y="64" text-anchor="middle" font-size="9.5" fill="#222">&bull; General-purpose</text>' +
+'<text x="651" y="80" text-anchor="middle" font-size="9.5" fill="#222">  lightweight container</text>' +
+'<text x="651" y="96" text-anchor="middle" font-size="9.5" fill="#222">&bull; Default FlowLayout</text>' +
+'<text x="651" y="112" text-anchor="middle" font-size="9.5" fill="#222">&bull; Double-buffered</text>' +
+'<text x="651" y="155" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">Intermediate Container</text>' +
+'</svg>' +
+'<figcaption>Figure 5.2: Top-Level Containers (JFrame, JWindow, JDialog) vs. Intermediate Container (JPanel).</figcaption>' +
+'</figure>' +
+
+'<h2>2. Detailed Comparison of Swing Containers</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Container</th><th>Key Characteristics &amp; Methods</th></tr>' +
+'<tr><td><b><code>JFrame</code></b></td><td>Main application window with title bar, border, and system buttons. Default layout is <code>BorderLayout</code>. Unlike AWT <code>Frame</code>, closing can be handled in one line via <code>frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)</code>.</td></tr>' +
+'<tr><td><b><code>JWindow</code></b></td><td>Top-level container with <b>no title bar, no border, and no window management buttons</b>. Ideal for application startup splash screens and custom floating popups.</td></tr>' +
+'<tr><td><b><code>JDialog</code></b></td><td>Pop-up window dependent on a parent <code>JFrame</code> (closes automatically when owner closes). Can be <b>Modal</b> (blocks input to parent window until dismissed, e.g., <code>new JDialog(frame, "Alert", true)</code>) or <b>Modeless</b>.</td></tr>' +
+'<tr><td><b><code>JPanel</code></b></td><td>Lightweight intermediate container (subclass of <code>JComponent</code>) placed inside top-level containers to group controls, nest different layout managers, or draw custom 2D graphics via <code>paintComponent(Graphics g)</code>. Built-in <b>double buffering</b> eliminates flicker.</td></tr>' +
+'</table></div>' +
+
+pc(
+  ['<b>Nested layouts via JPanel:</b> Combining multiple <code>JPanel</code> instances with different layout managers (<code>BorderLayout</code>, <code>GridLayout</code>, <code>FlowLayout</code>) creates complex responsive forms cleanly.',
+   '<b>Built-in close operations &amp; double buffering:</b> <code>JFrame</code> eliminates boilerplate window-closing listeners, and <code>JPanel</code> renders flicker-free graphics.'],
+  ['<b>Top-level containers cannot be nested:</b> A <code>JFrame</code> or <code>JDialog</code> cannot be added inside another container; only lightweight <code>JPanel</code> containers can be nested.']
+)
+);
+
+/* TOPIC 3: BUTTONS & SELECTION CONTROLS — JBUTTON, JTOGGLEBUTTON, JCHECKBOX & JRADIOBUTTON */
+add('Unit V','3. Swing Buttons: JButton, JToggleButton, JCheckBox & JRadioButton',
+'<h2>1. AbstractButton Hierarchy</h2>' +
+'<p>All four button controls in Swing inherit from <code>javax.swing.AbstractButton</code>, which provides shared support for text labels, <code>ImageIcon</code> graphics, keyboard mnemonics (<code>Alt + Key</code>), tooltips, and <code>ActionListener</code> / <code>ItemListener</code> events.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 185" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="275" y="10" width="200" height="32" rx="6" fill="#1f6b33"/>' +
+'<text x="375" y="30" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fff">AbstractButton</text>' +
+'<line x1="375" y1="42" x2="375" y2="58" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="95" y1="58" x2="655" y2="58" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="95" y1="58" x2="95" y2="74" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="280" y1="58" x2="280" y2="74" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="470" y1="58" x2="470" y2="74" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="655" y1="58" x2="655" y2="74" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="16" y="74" width="158" height="96" rx="6" fill="#e8f5ec" stroke="#2f8d46" stroke-width="1.8"/>' +
+'<text x="95" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">JButton</text>' +
+'<text x="95" y="114" text-anchor="middle" font-size="9.5" fill="#222">Standard push button</text>' +
+'<text x="95" y="130" text-anchor="middle" font-size="9.5" fill="#222">Springs back on release</text>' +
+'<text x="95" y="152" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">ActionEvent</text>' +
+'<rect x="200" y="74" width="160" height="96" rx="6" fill="#fff8e6" stroke="#d9822b" stroke-width="1.8"/>' +
+'<text x="280" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#b36b00">JToggleButton</text>' +
+'<text x="280" y="114" text-anchor="middle" font-size="9.5" fill="#222">Two-state button (stays</text>' +
+'<text x="280" y="130" text-anchor="middle" font-size="9.5" fill="#222">pressed until clicked again)</text>' +
+'<text x="280" y="152" text-anchor="middle" font-size="9" font-weight="bold" fill="#b36b00">isSelected() / ItemEvent</text>' +
+'<rect x="390" y="74" width="160" height="96" rx="6" fill="#e8f5ec" stroke="#2f8d46" stroke-width="1.8"/>' +
+'<text x="470" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">JCheckBox</text>' +
+'<text x="470" y="114" text-anchor="middle" font-size="9.5" fill="#222">Subclass of JToggleButton</text>' +
+'<text x="470" y="130" text-anchor="middle" font-size="9.5" fill="#222">Multi-select (0 to N)</text>' +
+'<text x="470" y="152" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">[&#10004;] Independent</text>' +
+'<rect x="576" y="74" width="158" height="96" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1.8"/>' +
+'<text x="655" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">JRadioButton</text>' +
+'<text x="655" y="114" text-anchor="middle" font-size="9.5" fill="#222">Subclass of JToggleButton</text>' +
+'<text x="655" y="130" text-anchor="middle" font-size="9.5" fill="#222">Mutually exclusive (1 of N)</text>' +
+'<text x="655" y="152" text-anchor="middle" font-size="9" font-weight="bold" fill="#c0392b">Requires ButtonGroup</text>' +
+'</svg>' +
+'<figcaption>Figure 5.3: Swing Button Controls Inheriting from AbstractButton.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Control Details &amp; ButtonGroup Usage</h2>' +
+'<ul>' +
+'<li><b><code>JButton</code>:</b> Triggers a one-time command when clicked (e.g., <code>new JButton("Submit", icon)</code>). Fires an <code>ActionEvent</code>.</li>' +
+'<li><b><code>JToggleButton</code>:</b> A push-button that latches into a pressed (selected) or unpressed (deselected) state—commonly used in toolbars (e.g., Bold/Italic formatting toggles).</li>' +
+'<li><b><code>JCheckBox</code>:</b> Displays a square tick-box alongside text. Multiple checkboxes can be checked simultaneously; read state via <code>cb.isSelected()</code>.</li>' +
+'<li><b><code>JRadioButton</code> &amp; <code>ButtonGroup</code>:</b> Displays a circular option button. Adding multiple <code>JRadioButton</code> objects to a non-visual <code>ButtonGroup</code> object enforces <b>mutual exclusion</b> so selecting one automatically deselects the others.</li>' +
+'</ul>' +
+
+pc(
+  ['<b>Rich visual states:</b> Every Swing button supports default, hover (rollover), pressed, and disabled icons plus HTML formatting.',
+   '<b>Clean logical grouping:</b> <code>ButtonGroup</code> separates logical mutual exclusion from visual layout (radio buttons can sit in different panels while sharing one group).'],
+  ['<b>Forgetting ButtonGroup:</b> Without adding <code>JRadioButton</code> instances to a <code>ButtonGroup</code>, users can select every radio button at once like checkboxes.']
+)
+);
+
+/* TOPIC 4: TEXT, LISTS & SCROLLING — JLABEL, JTEXTFIELD, JTEXTAREA, JLIST, JCOMBOBOX & JSCROLPANE */
+add('Unit V','4. Text, Lists & Scrolling: JLabel, JTextField, JTextArea, JList, JComboBox & JScrollPane',
+'<h2>1. Display &amp; Text Entry Components</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Component</th><th>Purpose &amp; Key Methods</th></tr>' +
+'<tr><td><b><code>JLabel</code></b></td><td>Displays non-editable text, an <code>ImageIcon</code>, or both (with HTML formatting support). Used for captions, status bars, and pairing with inputs via <code>label.setLabelFor(field)</code>.</td></tr>' +
+'<tr><td><b><code>JTextField</code></b></td><td>Single-line editable text box (<code>new JTextField(20)</code>). Read/write via <code>getText()</code> and <code>setText()</code>; pressing <code>Enter</code> fires an <code>ActionEvent</code>. (Use <code>JPasswordField</code> to mask passwords.)</td></tr>' +
+'<tr><td><b><code>JTextArea</code></b></td><td>Multi-line plain text editor (<code>new JTextArea(rows, cols)</code>). Supports line wrapping via <code>setLineWrap(true)</code> and <code>setWrapStyleWord(true)</code>. Does <b>not</b> scroll automatically unless wrapped inside a <code>JScrollPane</code>.</td></tr>' +
+'</table></div>' +
+
+'<h2>2. Selection Lists &amp; Scrollable Viewports</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Component</th><th>Purpose &amp; Key Methods</th></tr>' +
+'<tr><td><b><code>JList&lt;E&gt;</code></b></td><td>Displays a scrollable vertical list of items (<code>new JList&lt;&gt;(itemsArray)</code>). Supports single or multiple selection (<code>ListSelectionModel.SINGLE_SELECTION</code> / <code>MULTIPLE_INTERVAL_SELECTION</code>) and fires <code>ListSelectionEvent</code>.</td></tr>' +
+'<tr><td><b><code>JComboBox&lt;E&gt;</code></b></td><td>Space-saving drop-down list showing only the currently selected item until clicked. Can optionally allow typing custom values via <code>setEditable(true)</code>. Fires <code>ActionEvent</code> / <code>ItemEvent</code>.</td></tr>' +
+'<tr><td><b><code>JScrollPane</code></b></td><td>Lightweight container providing automatic horizontal and vertical scrollbars around a large child component (such as <code>JTextArea</code> or <code>JList</code>) via <code>new JScrollPane(textArea)</code>.</td></tr>' +
+'</table></div>' +
+
+'<h2>3. Complete Runnable Java Swing Registration Form Example</h2>' +
+c('import javax.swing.*;\n' +
+  'import java.awt.*;\n\n' +
+  'public class SwingFormDemo {\n' +
+  '    public static void main(String[] args) {\n' +
+  '        SwingUtilities.invokeLater(() -> {\n' +
+  '            JFrame frame = new JFrame("Student Registration (Swing)");\n' +
+  '            frame.setSize(420, 360);\n' +
+  '            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n' +
+  '            frame.setLayout(new BorderLayout(10, 10));\n\n' +
+  '            JPanel form = new JPanel(new GridLayout(5, 2, 8, 8));\n' +
+  '            JTextField txtName = new JTextField(15);\n' +
+  '            JRadioButton rbUG = new JRadioButton("UG", true);\n' +
+  '            JRadioButton rbPG = new JRadioButton("PG");\n' +
+  '            ButtonGroup bg = new ButtonGroup(); bg.add(rbUG); bg.add(rbPG);\n' +
+  '            JPanel degPanel = new JPanel(); degPanel.add(rbUG); degPanel.add(rbPG);\n\n' +
+  '            JComboBox<String> cmbDept = new JComboBox<>(new String[]{"CS", "IT", "AI & DS"});\n' +
+  '            JCheckBox chkHostel = new JCheckBox("Hostel Required");\n' +
+  '            JTextArea txtNotes = new JTextArea(3, 15);\n' +
+  '            JScrollPane scrollNotes = new JScrollPane(txtNotes);\n\n' +
+  '            form.add(new JLabel("Student Name:")); form.add(txtName);\n' +
+  '            form.add(new JLabel("Degree:"));       form.add(degPanel);\n' +
+  '            form.add(new JLabel("Department:"));   form.add(cmbDept);\n' +
+  '            form.add(new JLabel("Facility:"));     form.add(chkHostel);\n' +
+  '            form.add(new JLabel("Remarks:"));      form.add(scrollNotes);\n\n' +
+  '            JButton btnSubmit = new JButton("Register");\n' +
+  '            btnSubmit.addActionListener(e -> JOptionPane.showMessageDialog(frame,\n' +
+  '                "Registered: " + txtName.getText() + " (" + cmbDept.getSelectedItem() + ")"));\n\n' +
+  '            frame.add(form, BorderLayout.CENTER);\n' +
+  '            frame.add(btnSubmit, BorderLayout.SOUTH);\n' +
+  '            frame.setVisible(true);\n' +
+  '        });\n' +
+  '    }\n' +
+  '}',
+  '<div style="border:2px solid #2f8d46;border-radius:8px;overflow:hidden;max-width:440px;background:#fff;color:#222">' +
+  '<div style="background:#1f6b33;color:#fff;padding:6px 12px;font-size:.85rem;font-weight:bold;display:flex;justify-content:space-between"><span>Student Registration (Swing JFrame)</span><span>&#9472; &#9633; &#10005;</span></div>' +
+  '<div style="padding:12px;display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;font-size:.88rem">' +
+  '<label><b>Student Name:</b></label><input id="sw_name" type="text" value="Ananya R." style="padding:4px">' +
+  '<label><b>Degree:</b></label><div><label><input type="radio" name="sw_deg" value="UG" checked> UG</label> <label><input type="radio" name="sw_deg" value="PG"> PG</label></div>' +
+  '<label><b>Department:</b></label><select id="sw_dept" style="padding:4px"><option>CS</option><option>IT</option><option>AI &amp; DS</option></select>' +
+  '<label><b>Facility:</b></label><label><input id="sw_hos" type="checkbox" checked> Hostel Required</label>' +
+  '<label><b>Remarks:</b></label><textarea id="sw_rem" rows="2" style="padding:4px">Merit scholarship applicant</textarea>' +
+  '</div>' +
+  '<div style="padding:8px 12px;background:#f7f9f8;border-top:1px solid #ddd;text-align:center">' +
+  '<button onclick="runSwingDemo()" style="background:#2f8d46;color:#fff;border:0;padding:6px 18px;border-radius:4px;cursor:pointer;font-weight:bold">Register (JButton)</button>' +
+  '<div id="sw_msg" style="margin-top:6px;font-size:.82rem;color:#1f6b33;font-weight:bold"></div>' +
+  '</div></div>' +
+  '<script>function runSwingDemo(){var n=document.getElementById("sw_name").value,d=document.getElementById("sw_dept").value,deg=document.querySelector("input[name=sw_deg]:checked").value,h=document.getElementById("sw_hos").checked?"Yes":"No";document.getElementById("sw_msg").textContent="JOptionPane: Registered "+n+" | "+deg+" ("+d+") | Hostel: "+h;}<\/script>',
+  'Complete Java Swing Form & Interactive Preview') +
+
+pc(
+  ['<b>Automatic scrollbars via JScrollPane:</b> Wrapping any large <code>JTextArea</code> or <code>JList</code> inside a <code>JScrollPane</code> handles viewport clipping and scrollbars effortlessly.',
+   '<b>Generic type safety:</b> Modern <code>JList&lt;E&gt;</code> and <code>JComboBox&lt;E&gt;</code> prevent runtime <code>ClassCastException</code> errors when retrieving selected items.'],
+  ['<b>No implicit scrolling:</b> Unlike AWT <code>TextArea</code> and <code>List</code>, Swing\'s <code>JTextArea</code> and <code>JList</code> do not scroll on their own unless explicitly placed inside a <code>JScrollPane</code>.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit V (Java Swing)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Interactive GUI Preview, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Java Swing Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
